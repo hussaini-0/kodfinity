@@ -5,14 +5,14 @@ export const site = {
   url: "https://kodfinity.com",
   email: "talal@kodfinity.com",
   portfolio: "https://myportfolio-beta-three-14.vercel.app",
-  tagline: "Software built around how your business works.",
+  tagline: "A software studio for web, mobile, desktop and AI products that hold up in the real world.",
   description:
-    "Kodfinity builds custom software, web applications and engineering tools for businesses, tested properly before they reach you.",
+    "Kodfinity is a software studio that designs, builds and tests web, mobile, desktop and AI products for businesses with real operations.",
 };
 
 export const nav = [
+  { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
-  { href: "/frame-designer", label: "Frame Designer" },
   { href: "/about", label: "About" },
 ];
 
@@ -43,11 +43,11 @@ export const services: Service[] = [
   },
   {
     slug: "engineering-tools",
-    title: "CAD & engineering tools",
-    short: "Design tools for frames, windows, panels and cabins, shaped to your products.",
+    title: "CAD & 3D configurators",
+    short: "Design tools for frames, windows, panels and cabins, with live 3D and instant quotes.",
     detail:
-      "Our Frame Designer gives manufacturers a design tool built around their own profiles, materials and rules. We customise it for each client so it speaks your product language.",
-    points: ["Frame and profile design", "Cut lists and material calculations", "Custom rules for your product range"],
+      "We build desktop and web configurators that let your team or your customers design a product in 3D, see the price update live and export a quote. Each one is set up around your own products.",
+    points: ["Live 3D design and preview", "Automatic pricing and invoices", "PDF quotes with your branding"],
   },
   {
     slug: "qa-testing",

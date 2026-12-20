@@ -1,40 +1,46 @@
 import type { Metadata } from "next";
 import { services } from "@/lib/site";
-import { CtaBand, PageIntro } from "@/components/ui";
+import { Accent, CtaBand, PageIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Custom software, web applications, CAD tools, QA and testing, automation and support from Kodfinity.",
+  description: "Custom software, web applications, CAD and 3D configurators, QA and testing, automation and support from Kodfinity.",
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Services"
-        title="Everything you need to build and run your software."
-        text="Pick one service or combine several. Every project is scoped around your business and your budget."
+        label="Services"
+        title={
+          <>
+            Everything you need to build and <Accent>run</Accent> your software.
+          </>
+        }
+        text="Pick one service or combine several. Every project is scoped around your business, your users and your budget."
       />
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="divide-y divide-line border-y border-line">
-          {services.map((s, i) => (
-            <article id={s.slug} key={s.slug} className="grid scroll-mt-24 gap-6 py-12 md:grid-cols-[80px_1fr_1fr]">
-              <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-ink">{s.title}</h2>
-                <p className="mt-3 leading-7 text-muted">{s.detail}</p>
-              </div>
-              <ul className="space-y-3 self-center">
-                {s.points.map((p) => (
-                  <li key={p} className="flex items-start gap-3 rounded-lg border border-line bg-card px-4 py-3 text-sm text-ink">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+        {services.map((s, i) => (
+          <article
+            id={s.slug}
+            key={s.slug}
+            className="grid scroll-mt-28 gap-8 border-b border-line py-14 last:border-b-0 lg:grid-cols-12"
+          >
+            <span className="font-serif text-6xl italic text-accent lg:col-span-1">{i + 1}</span>
+            <div className="lg:col-span-6">
+              <h2 className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{s.title}</h2>
+              <p className="mt-4 max-w-xl text-lg leading-8 text-text/70">{s.detail}</p>
+            </div>
+            <ul className="space-y-3 self-center lg:col-span-5">
+              {s.points.map((p) => (
+                <li key={p} className="flex items-start gap-3 rounded-xl border border-line bg-surface px-5 py-4 text-sm">
+                  <span className="font-mono text-accent">→</span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </section>
       <CtaBand />
     </>

@@ -1,140 +1,181 @@
 import Link from "next/link";
-import { process, reasons, services, site } from "@/lib/site";
-import { ButtonLink, CtaBand, Eyebrow } from "@/components/ui";
-import { FrameSketch } from "@/components/FrameSketch";
+import { process, services } from "@/lib/site";
+import { featuredProjects, moreProjects } from "@/lib/projects";
+import { Accent, ButtonLink, CtaBand, Label } from "@/components/ui";
+import { FeaturedProject } from "@/components/Work";
+import { Infinity3D } from "@/components/Infinity3D";
+
+const stack = [
+  "Next.js",
+  "React",
+  "Flutter",
+  "NestJS",
+  "Node.js",
+  "PostgreSQL",
+  "Prisma",
+  "Electron",
+  "Three.js",
+  "OpenAI",
+  "WhatsApp API",
+  "Firebase",
+];
+
+const checklist = [
+  "Workflow mapped with the people who use it",
+  "Roles, permissions and data rules checked",
+  "Edge cases and failure paths tested",
+  "Smoke-tested on every release",
+  "Handover notes your team can follow",
+];
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="grid-bg border-b border-line">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-28 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <Eyebrow>Software company</Eyebrow>
-            <h1 className="mt-5 text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              Software built around how <span className="text-accent">your business</span> works.
+      <section className="grain relative overflow-hidden border-b border-line">
+        <div className="grid-lines absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-12 lg:pb-28">
+          <div className="lg:col-span-7">
+            <Label className="rise">Software studio · Web · Mobile · Desktop · AI</Label>
+            <h1 className="rise mt-8 text-[3.4rem] font-medium leading-[0.95] tracking-[-0.05em] [animation-delay:80ms] sm:text-[5.5rem] lg:text-[6.4rem]">
+              Software that <Accent>holds up</Accent> in the real world.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted">
-              Kodfinity builds custom software, web applications and engineering tools, and tests them
-              properly before they reach you.
+            <p className="rise mt-8 max-w-xl text-lg leading-8 text-text/70 [animation-delay:180ms]">
+              Kodfinity designs, builds and tests products for businesses with real operations: logistics,
+              commerce, clinics, gyms, manufacturers and more. QA isn&apos;t a final step here. It&apos;s
+              where we started.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/contact">Start a project →</ButtonLink>
-              <ButtonLink href="/services" variant="secondary">
-                See our services
+            <div className="rise mt-10 flex flex-wrap gap-3 [animation-delay:260ms]">
+              <ButtonLink href="/work">See our work</ButtonLink>
+              <ButtonLink href="/contact" variant="ghost">
+                Start a project
               </ButtonLink>
             </div>
           </div>
-          <div className="rounded-2xl border border-line bg-card p-5 shadow-[0_20px_60px_-30px_rgba(15,23,32,0.35)]">
-            <div className="mb-4 flex items-center justify-between font-mono text-xs text-muted">
-              <span>kodfinity / project.ts</span>
-              <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-line" />
-                <span className="h-2.5 w-2.5 rounded-full bg-line" />
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-              </span>
-            </div>
-            <pre className="overflow-x-auto font-mono text-[13px] leading-6 text-ink">
-              <code>
-                <span className="text-muted">{"// every project starts here"}</span>
-                {"\n"}
-                <span className="text-accent">const</span> project = {"{"}
-                {"\n"}  fitsYourWorkflow: <span className="text-accent">true</span>,
-                {"\n"}  testedBeforeLaunch: <span className="text-accent">true</span>,
-                {"\n"}  clearQuote: <span className="text-accent">true</span>,
-                {"\n"}  support: <span className="text-[#c2410c]">&quot;after launch too&quot;</span>,
-                {"\n"}
-                {"}"};
-              </code>
-            </pre>
+          <div className="rise lg:col-span-5 [animation-delay:300ms]">
+            <Infinity3D />
           </div>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* Stack marquee */}
+      <section className="overflow-hidden border-b border-line py-5" aria-label="Technologies we use">
+        <div className="marquee flex w-max gap-12 whitespace-nowrap font-mono text-sm text-muted">
+          {[...stack, ...stack].map((s, i) => (
+            <span key={i} className="flex items-center gap-12">
+              {s}
+              <span className="text-accent">∞</span>
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Selected work */}
+      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
+        <div className="flex flex-wrap items-end justify-between gap-6 pb-12">
           <div>
-            <Eyebrow>What we do</Eyebrow>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Services</h2>
+            <Label>Selected work</Label>
+            <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
+              Built for the parts of a business that <Accent>can&apos;t be vague.</Accent>
+            </h2>
           </div>
-          <Link href="/services" className="text-sm font-medium text-accent hover:underline">
-            All services →
+          <Link href="/work" className="text-sm text-muted hover:text-accent">
+            All {featuredProjects.length + moreProjects.length} projects →
           </Link>
         </div>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Link
-              key={s.slug}
-              href={`/services#${s.slug}`}
-              className="group bg-card p-7 transition hover:bg-background"
-            >
-              <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 text-lg font-semibold text-ink group-hover:text-accent">{s.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{s.short}</p>
+        {featuredProjects.map((p, i) => (
+          <FeaturedProject key={p.slug} project={p} index={i} />
+        ))}
+        <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line py-10 text-sm">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Also shipped</span>
+          {moreProjects.map((p) => (
+            <Link key={p.slug} href={`/work/${p.slug}`} className="text-text/80 hover:text-accent">
+              {p.name}
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Featured product */}
-      <section className="border-y border-line bg-card">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-2">
-          <div>
-            <Eyebrow>Our product</Eyebrow>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Frame Designer</h2>
-            <p className="mt-4 text-muted">
-              A design tool for manufacturers of windows, panels and cabins. We set it up around your own
-              profiles, materials and rules, so your team designs faster and makes fewer mistakes.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-ink">
-              {["Customised to your product range", "Accurate cut lists and materials", "Built for your team's workflow"].map(
-                (t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    {t}
-                  </li>
-                ),
-              )}
-            </ul>
-            <div className="mt-8">
-              <ButtonLink href="/frame-designer" variant="secondary">
-                Learn about Frame Designer →
-              </ButtonLink>
+      {/* Services on paper */}
+      <section className="bg-paper text-paper-ink">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper-muted">
+                <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-accent" />
+                What we do
+              </p>
+              <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-5xl">
+                One team from <em className="font-serif font-normal italic">idea</em> to release.
+              </h2>
+              <Link href="/services" className="mt-8 inline-block text-sm font-medium underline underline-offset-4 hover:text-accent">
+                Service details →
+              </Link>
             </div>
+            <ol className="lg:col-span-8">
+              {services.map((s, i) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services#${s.slug}`}
+                    className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 border-t border-paper-line py-6 transition-colors hover:text-accent"
+                  >
+                    <span className="font-mono text-xs text-paper-muted">{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span className="block text-2xl font-medium tracking-tight sm:text-3xl">{s.title}</span>
+                      <span className="mt-1 block text-sm text-paper-muted">{s.short}</span>
+                    </span>
+                    <span className="text-xl opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
-          <FrameSketch />
         </div>
       </section>
 
-      {/* Why */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
-        <Eyebrow>Why {site.name}</Eyebrow>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Software that works the first time you open it.
-        </h2>
-        <div className="mt-10 grid gap-8 sm:grid-cols-3">
-          {reasons.map((r) => (
-            <div key={r.title} className="border-t-2 border-ink pt-5">
-              <h3 className="font-semibold text-ink">{r.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{r.text}</p>
-            </div>
-          ))}
+      {/* QA checklist */}
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2">
+        <div>
+          <Label>Quality, built in</Label>
+          <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
+            Started in QA. <Accent>Still test everything.</Accent>
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-8 text-text/70">
+            Kodfinity was founded by a QA engineer. Every project goes through the same release checklist, so
+            you get software that works the first time you open it.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-line bg-surface font-mono text-sm">
+          <div className="flex items-center justify-between border-b border-line px-5 py-3 text-xs text-muted">
+            <span>release-checklist</span>
+            <span className="text-accent">● running</span>
+          </div>
+          <ul className="space-y-4 p-6">
+            {checklist.map((c, i) => (
+              <li key={c} className="rise flex gap-3" style={{ animationDelay: `${400 + i * 220}ms` }}>
+                <span className="text-accent">✓</span>
+                <span className="text-text/85">{c}</span>
+              </li>
+            ))}
+            <li className="flex gap-3 text-muted">
+              <span>$</span>
+              <span>
+                ready to ship<span className="blink">_</span>
+              </span>
+            </li>
+          </ul>
         </div>
       </section>
 
       {/* Process */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
-          <Eyebrow>How we work</Eyebrow>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Simple, clear steps</h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <Label>How we work</Label>
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {process.map((p, i) => (
-              <li key={p.title} className="rounded-xl border border-line bg-card p-6">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink font-mono text-xs text-white">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 font-semibold text-ink">{p.title}</h3>
+              <li key={p.title} className="bg-bg p-7">
+                <span className="font-serif text-5xl italic text-accent">{i + 1}</span>
+                <h3 className="mt-6 text-lg font-medium">{p.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{p.text}</p>
               </li>
             ))}

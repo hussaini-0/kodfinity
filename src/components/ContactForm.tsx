@@ -10,7 +10,7 @@ const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputClass =
-  "w-full rounded-md border border-line bg-card px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-lg border border-line bg-bg px-4 py-3 text-sm text-text outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/25";
 
 export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -51,35 +51,35 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
 
   if (status === "sent") {
     return (
-      <div className="rounded-xl border border-line bg-card p-8">
-        <h3 className="text-xl font-semibold text-ink">Thanks, your message is on its way.</h3>
+      <div className="rounded-2xl border border-line bg-surface p-8">
+        <h3 className="text-2xl font-medium text-text">Thanks, your message is on its way.</h3>
         <p className="mt-2 text-muted">We&apos;ll reply to the email you gave us.</p>
       </div>
     );
   }
 
-  const topics = [...services.map((s) => ({ value: s.slug, label: s.title })), { value: "frame-designer", label: "Frame Designer demo" }, { value: "other", label: "Something else" }];
+  const topics = [...services.map((s) => ({ value: s.slug, label: s.title })), { value: "other", label: "Something else" }];
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5 rounded-xl border border-line bg-card p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border border-line bg-surface p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block space-y-1.5 text-sm font-medium text-ink">
+        <label className="block space-y-1.5 text-sm font-medium text-text">
           <span>Name</span>
           <input name="name" required autoComplete="name" className={inputClass} placeholder="Your name" />
         </label>
-        <label className="block space-y-1.5 text-sm font-medium text-ink">
+        <label className="block space-y-1.5 text-sm font-medium text-text">
           <span>Email</span>
           <input name="email" type="email" required autoComplete="email" className={inputClass} placeholder="you@company.com" />
         </label>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block space-y-1.5 text-sm font-medium text-ink">
+        <label className="block space-y-1.5 text-sm font-medium text-text">
           <span>
             Company <span className="font-normal text-muted">(optional)</span>
           </span>
           <input name="company" autoComplete="organization" className={inputClass} placeholder="Company name" />
         </label>
-        <label className="block space-y-1.5 text-sm font-medium text-ink">
+        <label className="block space-y-1.5 text-sm font-medium text-text">
           <span>Interested in</span>
           <select name="topic" defaultValue={(topics.find((t) => t.value === defaultTopic) ?? topics[0]).label} className={inputClass}>
             {topics.map((t) => (
@@ -90,7 +90,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
           </select>
         </label>
       </div>
-      <label className="block space-y-1.5 text-sm font-medium text-ink">
+      <label className="block space-y-1.5 text-sm font-medium text-text">
         <span>Tell us about your project</span>
         <textarea
           name="message"
@@ -104,12 +104,12 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-ink transition hover:bg-ink disabled:opacity-60"
+          className="rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg transition hover:bg-text disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message →"}
         </button>
         {status === "error" && (
-          <p className="text-sm text-red-600">
+          <p className="text-sm text-red-400">
             Something went wrong. Please email us at {site.email}.
           </p>
         )}

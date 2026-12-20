@@ -1,59 +1,61 @@
 import type { Metadata } from "next";
 import { reasons, site } from "@/lib/site";
-import { ButtonLink, CtaBand, Eyebrow, PageIntro } from "@/components/ui";
+import { Accent, ButtonLink, CtaBand, Label, PageIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Kodfinity is a software company with quality assurance at its core.",
+  description: "Kodfinity is a software studio with quality assurance at its core.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageIntro
-        eyebrow="About"
-        title="A software company that started with quality."
+        label="About"
+        title={
+          <>
+            Code with no limits. <Accent>Quality with no shortcuts.</Accent>
+          </>
+        }
         text="Kodfinity was founded by a QA engineer. That shapes how we build: testing is part of every step, not something added at the end."
       />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <Eyebrow>Our story</Eyebrow>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-            Code with no limits. Quality with no shortcuts.
-          </h2>
+      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="font-serif text-[7rem] leading-none text-accent sm:text-[10rem]">∞</p>
+          <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">Kod + infinity</p>
         </div>
-        <div className="space-y-5 leading-7 text-muted">
+        <div className="space-y-6 text-lg leading-8 text-text/75 lg:col-span-7">
           <p>
-            The name Kodfinity joins <span className="text-ink">code</span> and{" "}
-            <span className="text-ink">infinity</span>. We believe software should grow with your business,
-            not hold it back.
+            The name joins <span className="text-text">code</span> and <span className="text-text">infinity</span>.
+            We believe software should grow with your business, not hold it back.
           </p>
           <p>
-            Our background is finding bugs in other people&apos;s software. Now we build our own, with the
-            same attention to detail. Every project gets clear planning, steady communication and
-            careful testing before it reaches you.
+            Our background is finding bugs in other people&apos;s software. Now we build our own, with the same
+            attention to detail: roles, data, permissions, reporting, and what happens when the happy path
+            breaks.
           </p>
           <p>
-            Today we build custom software, web applications and engineering tools like Frame Designer for
-            businesses that want software made for them, not adapted from something else.
+            Today we build logistics platforms, commerce systems, AI assistants, business dashboards and desktop
+            CAD tools for businesses that want software made for them.
           </p>
-          <div className="pt-2">
-            <ButtonLink href={site.portfolio} variant="secondary">
-              See the founder&apos;s portfolio ↗
+          <div className="flex flex-wrap gap-3 pt-4">
+            <ButtonLink href="/work">See our work</ButtonLink>
+            <ButtonLink href={site.portfolio} variant="ghost">
+              Founder portfolio
             </ButtonLink>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-card">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <Eyebrow>What we value</Eyebrow>
-          <div className="mt-8 grid gap-8 sm:grid-cols-3">
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <Label>What we value</Label>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
             {reasons.map((r) => (
-              <div key={r.title} className="border-t-2 border-accent pt-5">
-                <h3 className="font-semibold text-ink">{r.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{r.text}</p>
+              <div key={r.title} className="bg-bg p-8">
+                <h3 className="text-xl font-medium">{r.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{r.text}</p>
               </div>
             ))}
           </div>
