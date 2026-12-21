@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import { Logo } from "./Logo";
 import { MorphNav } from "./MorphNav";
-import PillNav from "./reactbits/PillNav";
+import { DesktopNav } from "./DesktopNav";
 
 export function Header() {
   const pathname = usePathname();
@@ -43,24 +43,9 @@ export function Header() {
           <div className="flex h-[46px] min-w-[112px] justify-end md:hidden">
             <MorphNav active={active} onOpenChange={setMenuOpen} />
           </div>
-          {/* Tablet and up: the full link bar */}
+          {/* Tablet and up: the link pill; Services stretches it open into a panel */}
           <div className="hidden min-w-0 justify-end md:flex">
-            <PillNav
-              items={nav}
-              activeHref={active}
-              linkComponent={Link}
-              theme="dark"
-              size="md"
-              surface="glass"
-              itemStyle="plain"
-              hoverEffect="glide"
-              indicator="dot"
-              highlightColor="#7545ff"
-              intro
-              collapse="never"
-              ariaLabel="Main"
-              className="max-w-full justify-end!"
-            />
+            <DesktopNav active={active} />
           </div>
           <Link
             href="/contact"
