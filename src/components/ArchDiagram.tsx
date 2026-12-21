@@ -23,7 +23,7 @@ export function ArchDiagram({ diagram, className = "" }: { diagram: Diagram; cla
         return (
           <g key={`${a}-${b}`}>
             <path d={d} fill="none" className="stroke-text/15" strokeWidth={1} />
-            <path d={d} fill="none" className="flow stroke-accent" strokeWidth={1.4} />
+            <path d={d} fill="none" className="flow stroke-text/40" strokeWidth={1.4} />
           </g>
         );
       })}
@@ -35,14 +35,14 @@ export function ArchDiagram({ diagram, className = "" }: { diagram: Diagram; cla
               width={w}
               height={28}
               rx={6}
-              className={n.accent ? "fill-accent stroke-accent" : "fill-surface stroke-text/20"}
+              className={n.accent ? "fill-text stroke-text" : "fill-surface stroke-text/20"}
               strokeWidth={1}
             />
             <text
               x={w / 2}
               y={18}
               textAnchor="middle"
-              className={`font-mono text-[10px] ${n.accent ? "fill-white" : "fill-text/80"}`}
+              className={`font-mono text-[10px] ${n.accent ? "fill-bg" : "fill-text/80"}`}
             >
               {n.label}
             </text>

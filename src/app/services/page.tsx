@@ -13,7 +13,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageIntro
-        label="Services"
         title={
           <>
             Seven disciplines.

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
-const link = "text-accent-ink underline underline-offset-4";
+const link = "text-text underline underline-offset-4 hover:text-muted";
 
 // Plain-language template that matches how this site works today.
 // Review with a legal adviser before relying on it, and update it if you add analytics, ads or new tools.

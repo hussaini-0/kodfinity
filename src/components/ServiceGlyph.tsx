@@ -6,7 +6,7 @@ import type { GlyphKey } from "@/lib/site";
  * Parts move slightly when the parent `.group` is hovered.
  */
 const S = "stroke-current text-text/25";
-const A = "stroke-accent";
+const A = "stroke-text";
 const move = "transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]";
 
 export function ServiceGlyph({ name, className = "" }: { name: GlyphKey; className?: string }) {

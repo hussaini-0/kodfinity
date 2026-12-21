@@ -35,7 +35,7 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
       {/* Sticky progress panel */}
       <div className="hidden lg:block">
         <div className="sticky top-32">
-          <div className="flex items-baseline gap-3 font-mono text-sm text-muted">
+          <div className="flex items-baseline gap-3 text-sm text-muted">
             <span className="text-7xl font-medium tracking-[-0.04em] text-text tabular-nums">{String(active + 1).padStart(2, "0")}</span>
             <span>/ {String(approach.length).padStart(2, "0")}</span>
           </div>
@@ -50,7 +50,7 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
             {approach.map((s, i) => (
               <span
                 key={s.title}
-                className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= active ? "bg-accent" : "bg-line"}`}
+                className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= active ? "bg-text" : "bg-line"}`}
               />
             ))}
           </div>
@@ -61,7 +61,7 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
       <div className="relative">
         <div className="absolute bottom-0 left-[7px] top-0 w-px bg-line" aria-hidden="true" />
         <motion.div
-          className="absolute left-[7px] top-0 w-px origin-top bg-accent"
+          className="absolute left-[7px] top-0 w-px origin-top bg-text/60"
           style={{ scaleY: progress, height: "100%" }}
           aria-hidden="true"
         />
@@ -77,34 +77,24 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
             >
               <span
                 className={`absolute left-0 top-[34px] grid h-[15px] w-[15px] place-items-center rounded-full border transition-colors duration-500 ${
-                  i <= active ? "border-accent bg-accent" : "border-line bg-bg"
+                  i <= active ? "border-text bg-text" : "border-line bg-bg"
                 }`}
                 aria-hidden="true"
               >
-                <span className={`h-1 w-1 rounded-full ${i <= active ? "bg-white" : "bg-line"}`} />
+                <span className={`h-1 w-1 rounded-full ${i <= active ? "bg-bg" : "bg-line"}`} />
               </span>
               <div
                 className={`rounded-2xl border p-6 transition-colors duration-500 sm:p-8 ${
                   i === active ? "border-line bg-surface" : "border-transparent"
                 }`}
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Stage {String(i + 1).padStart(2, "0")}</p>
-                <h3 className={`mt-2 text-2xl font-medium tracking-[-0.025em] transition-colors sm:text-3xl ${i <= active ? "text-text" : "text-text/50"}`}>
+                <h3 className={`text-xl font-medium tracking-[-0.02em] transition-colors ${i <= active ? "text-text" : "text-text/50"}`}>
                   {s.title}
                 </h3>
                 <p className="mt-3 leading-7 text-text/70">{s.text}</p>
-                <p className="mt-3 flex gap-2 text-sm leading-6 text-accent-ink">
-                  <span aria-hidden="true">↳</span>
-                  <span className="text-text/80">{s.benefit}</span>
-                </p>
+                <p className="mt-3 text-sm leading-6 text-text/80">{s.benefit}</p>
                 {detailed && (
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {s.outputs.map((o) => (
-                      <li key={o} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted">
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-4 text-sm leading-6 text-muted">You receive: {s.outputs.join(", ")}.</p>
                 )}
               </div>
             </li>

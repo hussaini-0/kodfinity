@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cookies" },
 };
 
-const link = "text-accent-ink underline underline-offset-4";
+const link = "text-text underline underline-offset-4 hover:text-muted";
 
 // Keep this accurate: if you add analytics, chat widgets, embeds or ads, update this page
 // and add a consent banner before those tools load.

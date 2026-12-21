@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ButtonLabel, buttonBase } from "./ui";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
@@ -46,11 +47,8 @@ export function Header() {
             ariaLabel="Main"
             className="max-w-full justify-end!"
           />
-          <Link
-            href="/contact"
-            className="hidden shrink-0 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-text hover:text-bg md:inline-flex"
-          >
-            Start a Project
+          <Link href="/contact" className={`${buttonBase} shrink-0 bg-accent px-5 py-2.5 text-white max-lg:hidden`}>
+            <ButtonLabel arrow={false}>Start a Project</ButtonLabel>
           </Link>
         </div>
       </div>

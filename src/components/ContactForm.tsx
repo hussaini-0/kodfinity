@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { budgets, services, site, timelines } from "@/lib/site";
+import { ButtonLabel, buttonBase } from "./ui";
 
 // Set NEXT_PUBLIC_FORMSPREE_ID (e.g. "xyzabcd") to send enquiries through Formspree.
 // Without it, a valid form opens the visitor's email app with the enquiry filled in.
@@ -12,7 +13,7 @@ type Field = "name" | "company" | "email" | "service" | "budget" | "timeline" | 
 type Errors = Partial<Record<Field, string>>;
 
 const input =
-  "w-full rounded-xl border bg-bg px-4 py-3.5 text-[15px] text-text outline-none transition placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-red-400/70";
+  "w-full rounded-xl border bg-bg px-4 py-3.5 text-base text-text outline-none transition placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-red-400/70";
 
 function validate(data: FormData): Errors {
   const v = (k: Field) => String(data.get(k) ?? "").trim();
@@ -46,7 +47,7 @@ function Control({
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-[13px] text-red-300">
+        <p id={`${id}-error`} className="text-sm text-red-300">
           {error}
         </p>
       )}
@@ -118,7 +119,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
   if (status === "sent") {
     return (
       <div role="status" className="rounded-3xl border border-line bg-surface p-8 sm:p-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-ink">Enquiry received</p>
+        <p className="text-xl font-medium">Enquiry received</p>
         <h3 className="mt-4 text-3xl font-medium tracking-[-0.03em]">Thank you. We&apos;ll be in touch shortly.</h3>
         <p className="mt-3 text-muted">We usually reply within one to two business days, to the email you provided.</p>
       </div>
@@ -181,7 +182,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         />
       </Control>
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <p className="max-w-sm text-xs leading-5 text-muted">
+        <p className="max-w-sm text-sm leading-6 text-muted">
           We use these details only to reply to your enquiry. No mailing lists, no sharing. See our{" "}
           <a href="/privacy" className="underline underline-offset-2 hover:text-text">
             Privacy Policy
@@ -191,9 +192,9 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-text hover:text-bg disabled:opacity-60"
+          className={`${buttonBase} bg-accent px-7 py-3.5 text-white disabled:opacity-60`}
         >
-          {status === "sending" ? "Sending…" : "Send enquiry →"}
+          <ButtonLabel>{status === "sending" ? "Sending…" : "Send enquiry"}</ButtonLabel>
         </button>
       </div>
       {status === "error" && (

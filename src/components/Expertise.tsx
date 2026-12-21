@@ -35,15 +35,12 @@ export function Expertise() {
               tabIndex={on ? 0 : -1}
               className="group flex items-center gap-5 border-b border-line py-5 text-left"
             >
-              <span className={`font-mono text-[11px] transition-colors ${on ? "text-accent-ink" : "text-muted"}`}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className={`flex-1 text-lg tracking-[-0.015em] transition-colors sm:text-xl ${on ? "text-text" : "text-text/50 group-hover:text-text/80"}`}>
+              <span className={`flex-1 text-xl tracking-[-0.015em] transition-colors ${on ? "text-text" : "text-text/50 group-hover:text-text/80"}`}>
                 {e.title}
               </span>
               <span
                 aria-hidden="true"
-                className={`h-px bg-accent transition-all duration-500 ${on ? "w-10" : "w-0"}`}
+                className={`h-px bg-text transition-all duration-500 ${on ? "w-10" : "w-0"}`}
               />
             </button>
           );
@@ -65,7 +62,7 @@ export function Expertise() {
               <ul className="space-y-2">
                 {item.points.map((p) => (
                   <li key={p} className="flex gap-3 text-sm text-muted">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-text/50" aria-hidden="true" />
                     {p}
                   </li>
                 ))}

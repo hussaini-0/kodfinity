@@ -2,8 +2,8 @@ import Link from "next/link";
 import { nav, services, site } from "@/lib/site";
 import { Logo } from "./Logo";
 
-const heading = "font-mono text-[11px] uppercase tracking-[0.22em] text-muted";
-const link = "block text-sm text-text/75 transition-colors hover:text-accent-ink";
+const heading = "text-sm font-medium text-text";
+const link = "block text-sm text-muted transition-colors hover:text-text";
 
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
@@ -15,7 +15,7 @@ export function Footer() {
           <p className="max-w-xs text-sm leading-6 text-muted">
             A software engineering studio designing, developing and delivering scalable digital products.
           </p>
-          <p className="text-lg font-medium tracking-[-0.02em]">{site.tagline}</p>
+          <p className="text-xl font-medium tracking-[-0.02em]">{site.tagline}</p>
         </div>
 
         <nav aria-label="Footer" className="space-y-3">
@@ -53,7 +53,7 @@ export function Footer() {
           {socials.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-2 pt-3">
               {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-accent-ink">
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-text">
                   {s.label} ↗
                 </a>
               ))}
@@ -63,7 +63,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-muted sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-muted sm:px-8">
           <span>© {site.legalName}. All rights reserved.</span>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy" className="hover:text-text">

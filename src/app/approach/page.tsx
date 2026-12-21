@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CtaBand, Label, PageIntro } from "@/components/ui";
+import { CtaBand, PageIntro, headingClass } from "@/components/ui";
 import { Lifecycle } from "@/components/Lifecycle";
 import { Reveal } from "@/components/Reveal";
 
@@ -20,7 +20,6 @@ export default function ApproachPage() {
   return (
     <>
       <PageIntro
-        label="Our Approach"
         title={
           <>
             A transparent process,
@@ -36,12 +35,12 @@ export default function ApproachPage() {
       <section className="border-y border-line bg-surface/40">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
           <Reveal>
-            <Label>Principles</Label>
+            <h2 className={headingClass}>Principles we work by.</h2>
           </Reveal>
           <div className="mt-10 grid gap-10 md:grid-cols-3">
             {principles.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08} className="border-t border-accent/60 pt-6">
-                <h2 className="text-2xl font-medium tracking-[-0.025em]">{p.title}</h2>
+              <Reveal key={p.title} delay={i * 0.08} className="border-t border-line pt-6">
+                <h3 className="text-xl font-medium tracking-[-0.02em]">{p.title}</h3>
                 <p className="mt-3 leading-7 text-muted">{p.text}</p>
               </Reveal>
             ))}

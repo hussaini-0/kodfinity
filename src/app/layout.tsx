@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -8,9 +8,11 @@ import { Preloader, preloadScript } from "@/components/Preloader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const grotesk = Space_Grotesk({
+// Variable font with an optical-size axis: headlines get the tighter display cut automatically.
+const grotesk = Bricolage_Grotesque({
   variable: "--font-grotesk",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const serif = Instrument_Serif({

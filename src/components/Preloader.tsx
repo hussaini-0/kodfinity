@@ -119,12 +119,6 @@ export function Preloader() {
       <div className="absolute inset-x-0 bottom-0 h-px bg-line">
         <div ref={bar} className="h-full origin-left scale-x-0 bg-accent" />
       </div>
-      <span className="absolute bottom-6 left-5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted sm:left-8">
-        Software engineering studio
-      </span>
-      <span className="absolute bottom-6 right-5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted sm:right-8">
-        Build · Verify · Ship
-      </span>
     </div>
   );
 }

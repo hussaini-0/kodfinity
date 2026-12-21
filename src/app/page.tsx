@@ -38,8 +38,6 @@ export default function Home() {
       {/* 2. Services */}
       <section id="services" className={`${wrap} scroll-mt-24 py-24 sm:py-32`}>
         <SectionHead
-          index="01"
-          label="Services"
           title="End-to-end engineering, from first idea to long-term support."
           lead="Seven disciplines under one roof, so strategy, design, development and quality move together."
           className="mb-14"
@@ -51,8 +49,6 @@ export default function Home() {
       <section className="border-y border-line bg-surface/40">
         <div className={`${wrap} py-24 sm:py-32`}>
           <SectionHead
-            index="02"
-            label="Our Approach"
             title="A clear process, with you in the loop at every stage."
             lead="Each stage has a defined purpose and a tangible output, so you always know where the project stands."
             className="mb-16"
@@ -64,8 +60,6 @@ export default function Home() {
       {/* 4. Engineering expertise */}
       <section className={`${wrap} py-24 sm:py-32`}>
         <SectionHead
-          index="03"
-          label="Engineering Expertise"
           title="The technical depth behind every product we deliver."
           lead="Capabilities we bring to every engagement, shown as the architectures we design."
           className="mb-14"
@@ -77,8 +71,6 @@ export default function Home() {
       <section className="border-y border-line">
         <div className={`${wrap} grid gap-12 py-24 sm:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
           <SectionHead
-            index="04"
-            label="Technology"
             title="Proven tools, chosen for the job."
             lead="We select technology for reliability and long-term maintainability, not trends."
           />
@@ -86,8 +78,8 @@ export default function Home() {
             <dl className="divide-y divide-line border-y border-line">
               {stack.map((g) => (
                 <div key={g.group} className="grid gap-3 py-6 sm:grid-cols-[200px_1fr] sm:gap-8">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted sm:pt-1">{g.group}</dt>
-                  <dd className="flex flex-wrap gap-x-6 gap-y-2 text-lg tracking-[-0.01em] text-text/85">
+                  <dt className="text-sm text-muted sm:pt-0.5">{g.group}</dt>
+                  <dd className="flex flex-wrap gap-x-6 gap-y-2 text-text/85">
                     {g.items.map((t) => (
                       <span key={t}>{t}</span>
                     ))}
@@ -101,13 +93,12 @@ export default function Home() {
 
       {/* 6. Why Kodfinity */}
       <section className={`${wrap} py-24 sm:py-32`}>
-        <SectionHead index="05" label="Why Kodfinity" title="What you can expect from working with us." className="mb-14" />
+        <SectionHead title="What you can expect from working with us." className="mb-14" />
         <ol className="grid gap-px border-y border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, i) => (
             <li key={r.title} className="bg-bg">
               <Reveal delay={(i % 3) * 0.08} className="group h-full p-7 sm:p-9">
-                <span className="font-mono text-[11px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-10 text-2xl font-medium tracking-[-0.025em]">{r.title}</h3>
+                <h3 className="text-xl font-medium tracking-[-0.02em]">{r.title}</h3>
                 <p className="mt-3 leading-7 text-muted">{r.text}</p>
               </Reveal>
             </li>
@@ -119,22 +110,22 @@ export default function Home() {
       <section className="border-y border-line bg-surface/40">
         <div className={`${wrap} grid gap-12 py-24 sm:py-32 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
-            <SectionHead index="06" label="About Us" title={about.intro} />
+            <SectionHead title={about.intro} />
             <ButtonLink href="/about" variant="ghost" className="mt-10">
               More about Kodfinity
             </ButtonLink>
           </div>
           <div className="grid gap-10 lg:col-span-6 lg:col-start-7">
             <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">Mission</p>
-              <p className="mt-3 text-xl leading-8 tracking-[-0.01em] text-text/85">{about.mission}</p>
+              <h3 className="font-medium">Mission</h3>
+              <p className="mt-2 text-xl leading-8 tracking-[-0.01em] text-text/85">{about.mission}</p>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">Vision</p>
-              <p className="mt-3 text-xl leading-8 tracking-[-0.01em] text-text/85">{about.vision}</p>
+              <h3 className="font-medium">Vision</h3>
+              <p className="mt-2 text-xl leading-8 tracking-[-0.01em] text-text/85">{about.vision}</p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">Engineering philosophy</p>
+              <h3 className="font-medium">Engineering philosophy</h3>
               <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 {about.philosophy.map((p) => (
                   <li key={p.title}>

@@ -61,7 +61,7 @@ export default function TermsPage() {
         <h2>Contact</h2>
         <p>
           Questions about these terms can be sent to{" "}
-          <a href={`mailto:${site.email}`} className="text-accent-ink underline underline-offset-4">
+          <a href={`mailto:${site.email}`} className="text-text underline underline-offset-4 hover:text-muted">
             {site.email}
           </a>
           .
