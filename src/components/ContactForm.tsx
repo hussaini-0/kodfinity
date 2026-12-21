@@ -63,7 +63,9 @@ export function ContactForm({ defaultService, defaultPackage }: { defaultService
   const initialService = services.find((s) => s.slug === defaultService)?.title ?? "";
   // Only pre-fill for a package that really exists for that service (the value comes from the address bar).
   const chosenPackage = defaultService ? packages[defaultService]?.find((p) => p.name === defaultPackage) : undefined;
-  const initialMessage = chosenPackage ? `I'm interested in the ${chosenPackage.name} package for ${initialService}.\n\n` : "";
+  const initialMessage = chosenPackage
+    ? `I'm interested in the ${chosenPackage.name} package for ${initialService}.\n\n`
+    : "";
 
   const a11y = (k: Field) => ({
     id: k,
@@ -138,11 +140,22 @@ export function ContactForm({ defaultService, defaultPackage }: { defaultService
           <input {...a11y("name")} autoComplete="name" className={`${input} border-line`} placeholder="Jane Doe" />
         </Control>
         <Control id="company" label="Company name" optional>
-          <input {...a11y("company")} autoComplete="organization" className={`${input} border-line`} placeholder="Company Ltd." />
+          <input
+            {...a11y("company")}
+            autoComplete="organization"
+            className={`${input} border-line`}
+            placeholder="Company Ltd."
+          />
         </Control>
       </div>
       <Control id="email" label="Email address" error={errors.email}>
-        <input {...a11y("email")} type="email" autoComplete="email" className={`${input} border-line`} placeholder="jane@company.com" />
+        <input
+          {...a11y("email")}
+          type="email"
+          autoComplete="email"
+          className={`${input} border-line`}
+          placeholder="jane@company.com"
+        />
       </Control>
       <div className="grid gap-6 sm:grid-cols-3">
         <Control id="service" label="Required service" error={errors.service}>

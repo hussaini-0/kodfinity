@@ -4,14 +4,13 @@ import { Reveal } from "./Reveal";
 import { ServiceGlyph } from "./ServiceGlyph";
 
 // Bento placement on a 12-column grid: [column span, featured]
+// Bento placement on a 12-column grid: two featured cards, then three.
 const layout: Record<string, { span: string; big?: boolean }> = {
-  "web-development": { span: "lg:col-span-7", big: true },
-  "mobile-app-development": { span: "lg:col-span-5" },
-  "custom-software-development": { span: "lg:col-span-4" },
-  "ai-automation": { span: "lg:col-span-4" },
-  "ui-ux-design": { span: "lg:col-span-4" },
-  "cloud-devops": { span: "lg:col-span-5" },
-  "software-quality-assurance": { span: "lg:col-span-7", big: true },
+  "mobile-app-development": { span: "lg:col-span-6", big: true },
+  "web-development": { span: "lg:col-span-6", big: true },
+  "desktop-app-development": { span: "lg:col-span-4" },
+  "saas-development": { span: "lg:col-span-4" },
+  "go-to-market": { span: "lg:col-span-4" },
 };
 
 export function ServicesBento() {
@@ -20,7 +19,11 @@ export function ServicesBento() {
       {services.map((s, i) => {
         const l = layout[s.slug];
         return (
-          <Reveal key={s.slug} delay={(i % 3) * 0.06} className={`bg-bg ${l.span} ${i === services.length - 1 && services.length % 2 ? "sm:col-span-2" : ""}`}>
+          <Reveal
+            key={s.slug}
+            delay={(i % 3) * 0.06}
+            className={`bg-bg ${l.span} ${i === services.length - 1 && services.length % 2 ? "sm:col-span-2" : ""}`}
+          >
             <Link
               href={`/services/${s.slug}`}
               className={`group relative flex h-full flex-col justify-between gap-8 p-7 transition-colors duration-500 hover:bg-surface sm:p-9 ${
@@ -37,7 +40,10 @@ export function ServicesBento() {
                   </span>
                 </span>
               </div>
-              <ServiceGlyph name={s.glyph} className={`shrink-0 ${l.big ? "w-full max-w-[300px] self-center lg:self-end" : "w-full max-w-[220px] self-end"}`} />
+              <ServiceGlyph
+                name={s.glyph}
+                className={`shrink-0 ${l.big ? "w-full max-w-[300px] self-center lg:self-end" : "w-full max-w-[220px] self-end"}`}
+              />
             </Link>
           </Reveal>
         );

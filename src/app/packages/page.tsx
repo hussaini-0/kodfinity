@@ -6,7 +6,7 @@ import { PackagesExplorer } from "@/components/PackagesExplorer";
 export const metadata: Metadata = {
   title: "Packages",
   description:
-    "Kodfinity packages for web, mobile, custom software, AI and automation, UI/UX design, cloud and DevOps, and software quality assurance.",
+    "Kodfinity packages for mobile, web, desktop and SaaS development, and go-to-market services. Clear scope, typical timelines and quotes in writing.",
   alternates: { canonical: "/packages" },
 };
 

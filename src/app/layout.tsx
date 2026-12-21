@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Preloader, preloadScript } from "@/components/Preloader";
+import { GlyphDefs } from "@/components/ServiceGlyph";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -30,20 +31,21 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Software engineering studio`,
+    default: `${site.name} | Product engineering and launch studio`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "software engineering",
-    "web development",
+    "product development studio",
     "mobile app development",
-    "custom software",
-    "AI and automation",
-    "UI/UX design",
-    "cloud and DevOps",
-    "software quality assurance",
+    "web development",
+    "web app development",
+    "desktop application development",
+    "SaaS development",
+    "MVP development",
+    "go-to-market services",
+    "product launch",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -97,6 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <Preloader />
+        <GlyphDefs />
         <SmoothScroll />
         <MotionProvider>
           <Header />

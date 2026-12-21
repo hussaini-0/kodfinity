@@ -5,9 +5,10 @@ export const site = {
   name: "Kodfinity",
   url: "https://www.kodfinity.com",
   tagline: "Engineering Beyond Limits.",
+  positioning: "From concept to code. From code to market.",
   description:
     // Keep between 70 and 160 characters: search engines cut longer descriptions.
-    "Kodfinity is a software engineering studio designing, building and testing web, mobile, AI and cloud software for businesses with real operations.",
+    "Kodfinity is an end-to-end product studio: mobile, web, desktop and SaaS development, plus go-to-market services to launch and grow your product.",
   email: "talal@kodfinity.com",
   // PLACEHOLDER: a public phone or WhatsApp number, e.g. "+92 300 0000000". Empty hides it.
   phone: "",
@@ -42,12 +43,13 @@ export const nav = [
 /* Services                                                            */
 /* ------------------------------------------------------------------ */
 
-export type GlyphKey = "web" | "mobile" | "custom" | "ai" | "design" | "cloud" | "qa";
+export type GlyphKey = "mobile" | "web" | "desktop" | "saas" | "gtm";
 
 export type Service = {
   slug: string;
   glyph: GlyphKey;
   title: string;
+  /** One line for cards, menus and search results. */
   short: string;
   intro: string;
   outcomes: { title: string; text: string }[];
@@ -57,153 +59,149 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "web-development",
-    glyph: "web",
-    title: "Web Development",
-    short: "Fast, accessible web platforms and applications that scale with your business.",
-    intro:
-      "From marketing sites to complex web applications, we build on a modern, typed stack with performance, accessibility and search visibility designed in from the first commit.",
-    outcomes: [
-      { title: "Fast by default", text: "Server rendering, edge caching and lean bundles so pages load quickly on any connection." },
-      { title: "Built to grow", text: "A clean component architecture that stays easy to extend as features and teams grow." },
-      { title: "Found and used", text: "Semantic markup, structured metadata and accessible interfaces for search engines and people." },
-    ],
-    scope: [
-      "Web applications and SaaS platforms",
-      "Customer and partner portals",
-      "Dashboards and internal tools",
-      "Marketing sites and content platforms",
-      "E-commerce and booking systems",
-      "Progressive web apps",
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
-  },
-  {
     slug: "mobile-app-development",
     glyph: "mobile",
-    title: "Mobile Application Development",
-    short: "Cross-platform iOS and Android apps with a native feel and a single codebase.",
+    title: "Mobile App Development",
+    short: "Intuitive, high-performance iOS and Android apps, built native or cross-platform.",
     intro:
-      "We build mobile apps that feel at home on every device, sharing one codebase across iOS and Android without compromising on performance or polish.",
+      "We design and build mobile apps people enjoy using every day, choosing native or cross-platform technology based on what your product needs, then take them through to the App Store and Google Play.",
     outcomes: [
-      { title: "One codebase", text: "Ship to iOS and Android together, with less to build, test and maintain." },
-      { title: "Native feel", text: "Smooth animations, platform conventions and offline support where it matters." },
-      { title: "Store-ready", text: "Release pipelines, crash reporting and store submissions handled end to end." },
+      {
+        title: "Feels right on every phone",
+        text: "Smooth, platform-aware interfaces on iOS and Android, tested on real devices.",
+      },
+      {
+        title: "One plan, both platforms",
+        text: "Cross-platform where it saves time and money, native where performance demands it.",
+      },
+      { title: "Ready for the stores", text: "Store listings, submission and release management handled with you." },
     ],
     scope: [
       "iOS and Android apps",
-      "Offline-first field and operations apps",
-      "Customer apps with payments and notifications",
-      "Companion apps for web platforms",
-      "App store release and updates",
+      "Native and cross-platform development",
+      "Offline support, push notifications and payments",
+      "Backend, APIs and admin panels",
+      "App Store and Google Play release",
     ],
-    stack: ["Flutter", "React Native", "Dart", "TypeScript", "Firebase", "REST & GraphQL"],
+    stack: ["Flutter", "React Native", "Swift", "Kotlin", "Firebase", "Node.js"],
   },
   {
-    slug: "custom-software-development",
-    glyph: "custom",
-    title: "Custom Software Development",
-    short: "Software shaped around your workflow, not the other way around.",
+    slug: "web-development",
+    glyph: "web",
+    title: "Web Development",
+    short: "Responsive websites, scalable web apps, e-commerce, dashboards and customer portals.",
     intro:
-      "When off-the-shelf tools stop fitting, we design and build software around how your organisation actually works, from internal platforms to desktop applications.",
+      "From a company website to a complex web application, we build on a modern, typed stack with speed, accessibility and search visibility designed in from the first commit.",
     outcomes: [
-      { title: "Fits your process", text: "We map the workflow with the people who use it, then build exactly what it needs." },
-      { title: "You own it", text: "Clean, documented code and infrastructure that belongs to you." },
-      { title: "Replaces the patchwork", text: "One reliable system instead of spreadsheets, manual steps and disconnected tools." },
+      { title: "Fast on any device", text: "Responsive layouts and lean pages that load quickly on any connection." },
+      {
+        title: "Built to scale",
+        text: "Architecture and data models that handle more users, data and features over time.",
+      },
+      { title: "Found and trusted", text: "Technical SEO, accessibility and security handled as standard." },
     ],
     scope: [
-      "Business process and operations platforms",
-      "ERP, CRM and inventory extensions",
-      "Desktop applications",
-      "Configurators, calculators and quoting tools",
-      "Legacy system modernisation",
+      "Company websites and landing pages",
+      "Web applications",
+      "E-commerce platforms",
+      "Business dashboards",
+      "Customer portals",
     ],
-    stack: ["TypeScript", "NestJS", "Electron", "PostgreSQL", "Prisma", "Docker"],
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Vercel"],
   },
   {
-    slug: "ai-automation",
-    glyph: "ai",
-    title: "AI & Automation",
-    short: "Practical AI features and automated workflows that remove repetitive work.",
+    slug: "desktop-app-development",
+    glyph: "desktop",
+    title: "Desktop Application Development",
+    short: "Reliable desktop applications for Windows, macOS and Linux, built around your workflows.",
     intro:
-      "We apply AI where it creates measurable value: assistants grounded in your data, document processing, and automations that connect the tools you already use.",
+      "Some work belongs on the desktop: heavy files, offline use, specialist tools and connected hardware. We build desktop applications tailored to your business requirements and the way your team operates.",
     outcomes: [
-      { title: "Grounded answers", text: "Assistants that answer from your own documents and data, with sources." },
-      { title: "Less manual work", text: "Automations that move data between systems and handle routine steps." },
-      { title: "Safe by design", text: "Guardrails, human review steps and logging for every automated decision." },
+      {
+        title: "Fits how you work",
+        text: "We map your workflows with the people who use them, then build exactly what they need.",
+      },
+      { title: "Works offline", text: "Local data with cloud sync, so work continues when the connection doesn't." },
+      {
+        title: "Easy to roll out",
+        text: "Signed installers and automatic updates keep every machine on the latest version.",
+      },
     ],
     scope: [
-      "AI assistants and chat interfaces",
-      "Document and data extraction",
-      "Retrieval over company knowledge",
-      "Workflow and integration automation",
-      "WhatsApp and messaging automation",
+      "Windows, macOS and Linux applications",
+      "Internal tools and operational software",
+      "Offline-first data and cloud sync",
+      "File-format and hardware integrations",
+      "Modernising legacy desktop software",
     ],
-    stack: ["OpenAI API", "Claude API", "Python", "Node.js", "Vector search", "n8n"],
+    stack: ["Electron", "Tauri", "C#/.NET", "TypeScript", "SQLite", "Rust"],
   },
   {
-    slug: "ui-ux-design",
-    glyph: "design",
-    title: "UI/UX Design",
-    short: "Clear, considered interfaces designed around real users and real tasks.",
+    slug: "saas-development",
+    glyph: "saas",
+    title: "SaaS Development",
+    short: "Scalable SaaS platforms, subscription products, MVPs and business management tools.",
     intro:
-      "Good software starts with understanding the people who use it. We research, prototype and design interfaces that make complex tasks feel simple.",
+      "We design and build SaaS products end to end: accounts, subscriptions, the core product and the admin tools behind it, on a multi-tenant foundation that grows with your customer base.",
     outcomes: [
-      { title: "Clarity first", text: "Information architecture and flows that reduce steps and errors." },
-      { title: "Tested early", text: "Interactive prototypes validated with users before development begins." },
-      { title: "Consistent at scale", text: "Design systems that keep every screen coherent as the product grows." },
+      {
+        title: "Launch-ready foundations",
+        text: "Sign-up, teams, roles, subscriptions and billing built properly the first time.",
+      },
+      {
+        title: "Built for many customers",
+        text: "Multi-tenant architecture planned for scale, not just the first ten accounts.",
+      },
+      { title: "Measured from day one", text: "Product analytics and admin dashboards show who uses what, and why." },
     ],
     scope: [
-      "User research and journey mapping",
-      "Wireframes and interactive prototypes",
-      "Interface and visual design",
-      "Design systems and component libraries",
-      "Usability reviews of existing products",
+      "MVPs and new SaaS products",
+      "Subscription and billing systems",
+      "Multi-tenant applications",
+      "Business management tools",
+      "Integrations and public APIs",
     ],
-    stack: ["Figma", "Prototyping", "Design tokens", "Accessibility (WCAG)", "Motion design"],
+    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Stripe", "AWS"],
   },
   {
-    slug: "cloud-devops",
-    glyph: "cloud",
-    title: "Cloud & DevOps",
-    short: "Reliable infrastructure, automated pipelines and observable systems.",
+    slug: "go-to-market",
+    glyph: "gtm",
+    title: "Go-to-Market Services",
+    short: "Market research, positioning, launch planning and growth strategy for digital products.",
     intro:
-      "We set up the infrastructure and delivery pipelines that let your software ship often and run reliably, with costs and security kept in view.",
+      "Great software still needs a way to market. We help you understand your market, position the product, plan the launch and decide how to win and grow your first customers.",
     outcomes: [
-      { title: "Ship with confidence", text: "Automated builds, tests and deployments on every change." },
-      { title: "Stay online", text: "Monitoring, alerts and backups so issues are caught before users notice." },
-      { title: "Right-sized costs", text: "Infrastructure that scales with demand instead of being over-provisioned." },
+      { title: "A clear market", text: "A defined ideal customer, positioning and message, agreed before launch." },
+      { title: "A launch that lands", text: "A launch plan with pages, tracking and campaigns ready on day one." },
+      {
+        title: "Growth you can measure",
+        text: "Acquisition channels judged on real numbers, with a plan for what comes next.",
+      },
     ],
     scope: [
-      "Cloud architecture and migration",
-      "CI/CD pipelines",
-      "Containerisation",
-      "Monitoring, logging and alerting",
-      "Backups and disaster recovery",
+      "Market and competitor research",
+      "Product positioning and messaging",
+      "Launch planning",
+      "Customer acquisition strategy",
+      "Growth planning",
     ],
-    stack: ["AWS", "Vercel", "Cloudflare", "Docker", "GitHub Actions", "Terraform"],
+    stack: ["Google Analytics", "Search Console", "HubSpot", "Webflow", "Mailchimp", "Figma"],
   },
+];
+
+/* ------------------------------------------------------------------ */
+/* Capabilities included in every project (not sold separately)       */
+/* ------------------------------------------------------------------ */
+
+export const capabilities = [
+  { title: "UI/UX design", text: "User flows, interfaces and prototypes, tested before development starts." },
+  { title: "Quality assurance", text: "Manual and automated testing alongside development, not after it." },
   {
-    slug: "software-quality-assurance",
-    glyph: "qa",
-    title: "Software Quality Assurance",
-    short: "Structured testing that catches problems before your customers do.",
-    intro:
-      "Quality assurance is where Kodfinity began. We test existing products, or build testing into new projects from day one, with clear and reproducible reporting.",
-    outcomes: [
-      { title: "Fewer surprises", text: "Risk-based test plans that cover the paths your users rely on." },
-      { title: "Faster releases", text: "Automated regression suites that run on every change." },
-      { title: "Clear reporting", text: "Reproducible bug reports your developers can act on immediately." },
-    ],
-    scope: [
-      "Test strategy and planning",
-      "Manual and exploratory testing",
-      "UI, API and end-to-end automation",
-      "Performance and load testing",
-      "Release and regression testing",
-    ],
-    stack: ["Playwright", "Cypress", "Selenium", "Postman", "Jest", "k6"],
+    title: "APIs and integrations",
+    text: "Connections to the payment, CRM, ERP and third-party tools you already use.",
   },
+  { title: "Cloud deployment", text: "Secure hosting, automated releases and monitoring from the first launch." },
+  { title: "Maintenance and support", text: "Updates, fixes and improvements after launch, for as long as you need." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -213,45 +211,45 @@ export const services: Service[] = [
 export const approach = [
   {
     title: "Discovery",
-    text: "We learn your goals, your users and the constraints you work within.",
+    text: "We learn your goals, your users, your market and the constraints you work within.",
     benefit: "You start with a shared understanding of the problem, not assumptions.",
-    outputs: ["Stakeholder interviews", "Current workflow map", "Goals and success measures"],
+    outputs: ["Stakeholder interviews", "User and market research", "Goals and success measures"],
   },
   {
     title: "Strategy",
-    text: "We turn what we learned into scope, architecture and a delivery plan.",
+    text: "We turn what we learned into product scope, architecture and a go-to-market direction.",
     benefit: "Clear priorities, a realistic timeline and a quote before any build begins.",
-    outputs: ["Scope and priorities", "Technical architecture", "Timeline and estimate"],
+    outputs: ["Scope and priorities", "Technical architecture", "Positioning and launch direction"],
   },
   {
     title: "Design",
-    text: "We shape flows and interfaces, and test them with prototypes.",
-    benefit: "You see and try the product before a line of production code is written.",
+    text: "We shape flows and interfaces, and test them with interactive prototypes.",
+    benefit: "You see and try the product before production code is written.",
     outputs: ["User flows", "Interactive prototype", "Design system"],
   },
   {
     title: "Development",
-    text: "We build in short iterations, with working software at every step.",
+    text: "We build in short iterations, with working software and APIs at every step.",
     benefit: "Regular demos keep you in control and let priorities change as you learn.",
-    outputs: ["Iterative releases", "Code reviews", "Staging environment"],
+    outputs: ["Iterative releases", "APIs and integrations", "Staging environment"],
   },
   {
-    title: "Quality Assurance",
-    text: "Testing runs alongside development, not after it.",
+    title: "Testing",
+    text: "Quality assurance runs alongside development, manual and automated.",
     benefit: "Problems are found early, when they are cheapest and quickest to fix.",
     outputs: ["Test plan", "Automated regression suite", "Release checklist"],
   },
   {
     title: "Launch",
-    text: "We release carefully, with monitoring in place from the first minute.",
-    benefit: "A calm, planned launch and a team that knows how to use what was built.",
-    outputs: ["Production deployment", "Monitoring and alerts", "Handover and training"],
+    text: "We deploy to the cloud and take the product to market with a planned launch.",
+    benefit: "A calm release, with monitoring, landing pages and tracking ready from day one.",
+    outputs: ["Cloud deployment", "Launch plan and campaign", "Monitoring and analytics"],
   },
   {
-    title: "Continuous Support",
-    text: "We stay on to maintain, improve and extend the product.",
-    benefit: "Your software stays secure, fast and aligned with how your business grows.",
-    outputs: ["Maintenance and updates", "Performance reviews", "Roadmap planning"],
+    title: "Growth",
+    text: "We stay on to support, improve and grow the product with you.",
+    benefit: "Your product stays reliable while acquisition and features grow with your business.",
+    outputs: ["Maintenance and support", "Growth experiments", "Roadmap planning"],
   },
 ];
 
@@ -260,11 +258,22 @@ export const approach = [
 /* ------------------------------------------------------------------ */
 
 export type Diagram = {
-  nodes: { id: string; label: string; x: number; y: number; accent?: boolean }[];
+  nodes: {
+    id: string;
+    label: string;
+    x: number;
+    y: number;
+    accent?: boolean;
+  }[];
   edges: [string, string][];
 };
 
-export const expertise: { title: string; text: string; points: string[]; diagram: Diagram }[] = [
+export const expertise: {
+  title: string;
+  text: string;
+  points: string[];
+  diagram: Diagram;
+}[] = [
   {
     title: "Scalable software architecture",
     text: "Systems designed around clear boundaries, so each part can grow, change and scale on its own.",
@@ -278,7 +287,15 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "q", label: "Queue", x: 270, y: 190 },
         { id: "d", label: "Data", x: 365, y: 120 },
       ],
-      edges: [["c", "g"], ["g", "a"], ["g", "b"], ["g", "q"], ["a", "d"], ["b", "d"], ["q", "d"]],
+      edges: [
+        ["c", "g"],
+        ["g", "a"],
+        ["g", "b"],
+        ["g", "q"],
+        ["a", "d"],
+        ["b", "d"],
+        ["q", "d"],
+      ],
     },
   },
   {
@@ -294,7 +311,13 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "crm", label: "CRM", x: 350, y: 120 },
         { id: "msg", label: "Messaging", x: 340, y: 195 },
       ],
-      edges: [["w", "api"], ["m", "api"], ["api", "p"], ["api", "crm"], ["api", "msg"]],
+      edges: [
+        ["w", "api"],
+        ["m", "api"],
+        ["api", "p"],
+        ["api", "crm"],
+        ["api", "msg"],
+      ],
     },
   },
   {
@@ -309,7 +332,12 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "and", label: "Android", x: 250, y: 180 },
         { id: "desk", label: "Desktop", x: 335, y: 180 },
       ],
-      edges: [["core", "web"], ["core", "ios"], ["core", "and"], ["core", "desk"]],
+      edges: [
+        ["core", "web"],
+        ["core", "ios"],
+        ["core", "and"],
+        ["core", "desk"],
+      ],
     },
   },
   {
@@ -324,13 +352,22 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "r1", label: "Region 1", x: 345, y: 60 },
         { id: "r2", label: "Region 2", x: 345, y: 180 },
       ],
-      edges: [["git", "ci"], ["ci", "img"], ["img", "r1"], ["img", "r2"]],
+      edges: [
+        ["git", "ci"],
+        ["ci", "img"],
+        ["img", "r1"],
+        ["img", "r2"],
+      ],
     },
   },
   {
     title: "Secure software development",
     text: "Security considered at every layer, from authentication to data handling and dependencies.",
-    points: ["Authentication and role-based access", "Encryption in transit and at rest", "Dependency and code scanning"],
+    points: [
+      "Authentication and role-based access",
+      "Encryption in transit and at rest",
+      "Dependency and code scanning",
+    ],
     diagram: {
       nodes: [
         { id: "u", label: "User", x: 50, y: 120 },
@@ -339,7 +376,13 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "app", label: "App", x: 245, y: 180 },
         { id: "vault", label: "Encrypted data", x: 350, y: 120 },
       ],
-      edges: [["u", "auth"], ["auth", "rbac"], ["auth", "app"], ["rbac", "vault"], ["app", "vault"]],
+      edges: [
+        ["u", "auth"],
+        ["auth", "rbac"],
+        ["auth", "app"],
+        ["rbac", "vault"],
+        ["app", "vault"],
+      ],
     },
   },
   {
@@ -353,7 +396,11 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "app", label: "App cache", x: 255, y: 120 },
         { id: "db", label: "Database", x: 355, y: 120 },
       ],
-      edges: [["req", "edge"], ["edge", "app"], ["app", "db"]],
+      edges: [
+        ["req", "edge"],
+        ["edge", "app"],
+        ["app", "db"],
+      ],
     },
   },
   {
@@ -368,7 +415,12 @@ export const expertise: { title: string; text: string; points: string[]; diagram
         { id: "ci", label: "CI gate", x: 200, y: 105, accent: true },
         { id: "rel", label: "Release", x: 200, y: 35 },
       ],
-      edges: [["u", "ci"], ["i", "ci"], ["e", "ci"], ["ci", "rel"]],
+      edges: [
+        ["u", "ci"],
+        ["i", "ci"],
+        ["e", "ci"],
+        ["ci", "rel"],
+      ],
     },
   },
 ];
@@ -378,17 +430,70 @@ export const expertise: { title: string; text: string; points: string[]; diagram
 /* ------------------------------------------------------------------ */
 
 export const stack = [
-  { group: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js"] },
-  { group: "Backend", items: ["Node.js", "NestJS", "Python", "REST", "GraphQL"] },
+  {
+    group: "Frontend",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js"],
+  },
+  {
+    group: "Backend",
+    items: ["Node.js", "NestJS", "Python", "REST", "GraphQL"],
+  },
   { group: "Mobile", items: ["Flutter", "React Native", "Dart", "Firebase"] },
-  { group: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"] },
-  { group: "Cloud & Infrastructure", items: ["AWS", "Vercel", "Cloudflare", "Docker", "GitHub Actions"] },
-  { group: "Testing & Automation", items: ["Playwright", "Cypress", "Selenium", "Postman", "Jest"] },
+  {
+    group: "Databases",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"],
+  },
+  {
+    group: "Cloud & Infrastructure",
+    items: ["AWS", "Vercel", "Cloudflare", "Docker", "GitHub Actions"],
+  },
+  {
+    group: "Testing & Automation",
+    items: ["Playwright", "Cypress", "Selenium", "Postman", "Jest"],
+  },
 ];
 
 /* ------------------------------------------------------------------ */
 /* Why Kodfinity                                                       */
 /* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Who we work with (home page)                                        */
+/* ------------------------------------------------------------------ */
+
+export const audiences = [
+  {
+    title: "Startups",
+    text: "Turn an idea into an MVP, then into a product people pay for, with a launch plan to match.",
+  },
+  {
+    title: "Growing businesses",
+    text: "Web, mobile and SaaS products that keep up as your customers and team grow.",
+  },
+  {
+    title: "Established companies",
+    text: "New digital products and modernised desktop and web software, without disrupting the business.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Build and launch (home page)                                        */
+/* ------------------------------------------------------------------ */
+
+export const buildLaunch = [
+  {
+    title: "From concept to code",
+    text: "Discovery, strategy, design, development and testing, with you in the loop at every stage.",
+  },
+  {
+    title: "From code to market",
+    text: "Positioning, launch planning and customer acquisition strategy, so the product reaches the people it was built for.",
+  },
+  {
+    title: "And beyond launch",
+    text: "Maintenance, support and growth planning as your product and customer base grow.",
+  },
+];
 
 export const reasons = [
   {
@@ -408,8 +513,8 @@ export const reasons = [
     text: "Plain-language updates, shared boards and regular demos. You always know what is done and what comes next.",
   },
   {
-    title: "Quality-driven delivery",
-    text: "With roots in software quality assurance, testing runs through everything we ship.",
+    title: "Built and launched",
+    text: "We don't stop at the code. Go-to-market is part of what we do, so your product reaches the people it was built for.",
   },
   {
     title: "Long-term technical partnership",
@@ -419,16 +524,28 @@ export const reasons = [
 
 export const about = {
   intro:
-    "Kodfinity is a modern software engineering studio focused on transforming complex ideas into reliable, scalable digital products.",
+    "Kodfinity is a product engineering and launch partner. We turn ideas into scalable digital products and bring them to market.",
   mission:
-    "To give ambitious organisations access to engineering of the highest standard: software that is well designed, thoroughly tested and built to keep working as they grow.",
+    "To help businesses and startups turn ideas into scalable digital products, built to a high engineering standard and brought to market with a clear plan.",
   vision:
-    "To be the engineering partner that teams trust with the products that matter most to them, wherever in the world they are.",
+    "To be the product engineering and launch partner teams trust with the products that matter most to them, wherever in the world they are.",
   philosophy: [
-    { title: "Understand before building", text: "Every good solution begins with a clear understanding of the problem and the people it serves." },
-    { title: "Simple over clever", text: "We favour clear, maintainable designs that the next engineer can understand and extend." },
-    { title: "Quality is continuous", text: "Testing, review and measurement are built into every stage, not added at the end." },
-    { title: "Own the outcome", text: "We measure success by whether the software works for your business, long after launch." },
+    {
+      title: "Understand before building",
+      text: "Every good solution begins with a clear understanding of the problem and the people it serves.",
+    },
+    {
+      title: "Simple over clever",
+      text: "We favour clear, maintainable designs that the next engineer can understand and extend.",
+    },
+    {
+      title: "Quality is continuous",
+      text: "Testing, review and measurement are built into every stage, not added at the end.",
+    },
+    {
+      title: "Own the outcome",
+      text: "We measure success by whether the software works for your business, long after launch.",
+    },
   ],
 };
 

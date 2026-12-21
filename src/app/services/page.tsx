@@ -5,7 +5,7 @@ import { ServicesBento } from "@/components/ServicesBento";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Web development, mobile apps, custom software, AI and automation, UI/UX design, cloud and DevOps, and software quality assurance from Kodfinity.",
+    "Mobile, web, desktop and SaaS development, plus go-to-market services. Kodfinity takes digital products from concept to code, and from code to market.",
   alternates: { canonical: "/services" },
 };
 
@@ -15,12 +15,12 @@ export default function ServicesPage() {
       <PageIntro
         title={
           <>
-            Seven disciplines.
+            Build it.
             <br />
-            One engineering <span className="text-accent">standard.</span>
+            Then <span className="text-accent">launch</span> it.
           </>
         }
-        text="Strategy, design, development, infrastructure and quality assurance under one roof, so your product moves forward as one coherent piece of work."
+        text="From concept to code. From code to market. Design, quality assurance, integrations, cloud deployment and support are part of every project, not extras."
       />
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <ServicesBento />

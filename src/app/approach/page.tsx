@@ -6,14 +6,23 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Our Approach",
   description:
-    "How Kodfinity works: discovery, strategy, design, development, quality assurance, launch and continuous support, with a clear output at every stage.",
+    "How Kodfinity takes products from idea to market: discovery, strategy, design, development, testing, launch and growth, with a clear output at every stage.",
   alternates: { canonical: "/approach" },
 };
 
 const principles = [
-  { title: "Working software, early", text: "You see real progress within the first iterations, not at the end of the project." },
-  { title: "One accountable team", text: "Design, engineering and QA work together, so nothing falls between handovers." },
-  { title: "Decisions in the open", text: "Trade-offs, risks and estimates are shared openly so you can decide with full context." },
+  {
+    title: "Working software, early",
+    text: "You see real progress within the first iterations, not at the end of the project.",
+  },
+  {
+    title: "One team, idea to market",
+    text: "Product, design, engineering, testing and go-to-market work together, so nothing falls between handovers.",
+  },
+  {
+    title: "Decisions in the open",
+    text: "Trade-offs, risks and estimates are shared openly so you can decide with full context.",
+  },
 ];
 
 export default function ApproachPage() {
@@ -22,12 +31,12 @@ export default function ApproachPage() {
       <PageIntro
         title={
           <>
-            A transparent process,
+            From concept to code.
             <br />
-            from idea to <span className="text-accent">impact.</span>
+            From code to <span className="text-accent">market.</span>
           </>
         }
-        text="Seven stages, each with a clear purpose and a tangible output. You stay informed and in control from the first conversation to long after launch."
+        text="Seven stages take your product from first idea to launch and growth. Each has a clear purpose and a tangible output, and you stay in control throughout."
       />
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Lifecycle detailed />

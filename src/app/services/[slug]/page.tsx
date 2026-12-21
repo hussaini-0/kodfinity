@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { approach, services } from "@/lib/site";
+import { approach, capabilities, services } from "@/lib/site";
 import { ButtonLink, CtaBand, headingClass } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { ServiceGlyph } from "@/components/ServiceGlyph";
@@ -50,7 +50,9 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
               <Link href="/services" className="underline-offset-4 hover:text-text hover:underline">
                 Services
               </Link>
-              <span className="mx-2" aria-hidden="true">/</span>
+              <span className="mx-2" aria-hidden="true">
+                /
+              </span>
               <span aria-current="page">{service.title}</span>
             </nav>
             <h1 className="rise mt-6 text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-balance [animation-delay:60ms] sm:text-7xl">
@@ -118,9 +120,32 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
         </div>
       </section>
 
+      {/* Included capabilities */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <Reveal>
+          <h2 className={headingClass}>Included in every project.</h2>
+          <p className="mt-4 max-w-xl text-muted">
+            These aren&apos;t extras. They&apos;re part of how we deliver every project.
+          </p>
+        </Reveal>
+        <ul className="mt-10 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          {capabilities.map((c, i) => (
+            <Reveal key={c.title} delay={(i % 5) * 0.06} className="bg-bg p-6 sm:p-7">
+              <li>
+                <h3 className="font-medium">{c.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{c.text}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+
       {/* Next service */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <Link href={`/services/${next.slug}`} className="group flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10">
+        <Link
+          href={`/services/${next.slug}`}
+          className="group flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10"
+        >
           <div>
             <p className="text-sm text-muted">Next service</p>
             <p className="mt-3 text-3xl font-medium tracking-[-0.035em] transition-colors group-hover:text-text/70 sm:text-5xl">

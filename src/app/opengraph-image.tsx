@@ -35,7 +35,7 @@ export default async function Image() {
             Beyond&nbsp;<span style={{ color: "#7545ff" }}>Limits.</span>
           </div>
           <div style={{ marginTop: 28, fontSize: 28, color: "#8d8d99" }}>
-            Web · Mobile · Custom software · AI · Cloud · Quality assurance
+            Mobile · Web · Desktop · SaaS · Go-to-market
           </div>
         </div>
       </div>

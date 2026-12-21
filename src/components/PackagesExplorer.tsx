@@ -28,7 +28,7 @@ export function PackagesExplorer({ initial }: { initial?: string }) {
   const select = (i: number, focus = false) => {
     setIndex(i);
     if (focus) document.getElementById(`pkg-tab-${i}`)?.focus();
-    // Keep the address shareable, e.g. /packages?service=cloud-devops, without a page reload.
+    // Keep the address shareable, e.g. /packages?service=web-development, without a page reload.
     const url = new URL(window.location.href);
     url.searchParams.set("service", services[i].slug);
     window.history.replaceState(null, "", url);

@@ -13,9 +13,13 @@ export function Footer() {
         <div className="space-y-5">
           <Logo />
           <p className="max-w-xs text-sm leading-6 text-muted">
-            A software engineering studio designing, developing and delivering scalable digital products.
+            A product engineering and launch partner. We turn ideas into scalable digital products and bring them to
+            market.
           </p>
-          <p className="text-xl font-medium tracking-[-0.02em]">{site.tagline}</p>
+          <div>
+            <p className="text-xl font-medium tracking-[-0.02em]">{site.tagline}</p>
+            <p className="mt-1 text-sm text-muted">{site.positioning}</p>
+          </div>
         </div>
 
         <nav aria-label="Footer" className="space-y-3">
@@ -53,7 +57,13 @@ export function Footer() {
           {socials.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-2 pt-3">
               {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-text">
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-muted transition-colors hover:text-text"
+                >
                   {s.label} ↗
                 </a>
               ))}
