@@ -9,7 +9,7 @@ export const site = {
   description:
     // Keep between 70 and 160 characters: search engines cut longer descriptions.
     "Kodfinity is an end-to-end product studio: mobile, web, desktop and SaaS development, plus go-to-market services to launch and grow your product.",
-  email: "talal@kodfinity.com",
+  email: "info@kodfinity.com",
   // PLACEHOLDER: a public phone or WhatsApp number, e.g. "+92 300 0000000". Empty hides it.
   phone: "",
   // PLACEHOLDER: city / country shown in the footer and contact page. Empty hides it.
