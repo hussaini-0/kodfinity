@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MARK_PATH } from "./Logo";
+import { REVEAL_EVENT } from "./Preloader";
 
 /**
  * Hero scene in outer space: a spiral galaxy of particles orbiting the Kodfinity
@@ -389,13 +390,23 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
       };
       window.addEventListener("pointermove", onMove);
 
-      // Animate only while visible; start the intro the first time it shows.
+      // Animate only while visible; start the intro the first time it shows,
+      // and not before the preloader curtain has lifted.
       let visible = false;
+      let revealed = !document.documentElement.classList.contains("preload");
       let introStart = -1;
+      const maybeStart = () => {
+        if (visible && revealed && introStart < 0) introStart = performance.now();
+      };
+      const onReveal = () => {
+        revealed = true;
+        maybeStart();
+      };
+      window.addEventListener(REVEAL_EVENT, onReveal);
       const io = new IntersectionObserver(
         ([entry]) => {
           visible = entry.isIntersecting;
-          if (visible && introStart < 0) introStart = performance.now();
+          maybeStart();
         },
         { threshold: 0.2 },
       );
@@ -446,6 +457,7 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
         ro.disconnect();
         io.disconnect();
         window.removeEventListener("pointermove", onMove);
+        window.removeEventListener(REVEAL_EVENT, onReveal);
         [ringGeo, markGeo, starGeo, nebulaGeo, glow.geometry].forEach((g) => g.dispose());
         [rings.material, mark.material, stars.material, nebula.material, glow.material].forEach((m) => (m as InstanceType<typeof THREE.Material>).dispose());
         renderer.dispose();

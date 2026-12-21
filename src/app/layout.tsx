@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/MotionProvider";
+import { Preloader, preloadScript } from "@/components/Preloader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -77,7 +78,14 @@ const organization = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${mono.variable} ${serif.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${grotesk.variable} ${mono.variable} ${serif.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preloadScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -86,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <Preloader />
         <SmoothScroll />
         <MotionProvider>
           <Header />

@@ -1,0 +1,133 @@
+"use client";
+
+import { animate } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { MARK_PATH, MARK_TRANSFORM, WORD_PATH, WORD_TRANSFORM } from "./Logo";
+
+/** Session flag: the preloader plays once per visit. */
+export const PRELOAD_KEY = "kf-preloaded";
+/** Fired on window when the curtain starts lifting, so the hero can begin its intro. */
+export const REVEAL_EVENT = "kf:reveal";
+
+/**
+ * Runs before first paint (inline in <head>). Adds `preload` to <html> only when the
+ * preloader should play, so without JavaScript, on repeat visits or with reduced motion
+ * the page shows straight away.
+ */
+export const preloadScript = `try{if(!sessionStorage.getItem("${PRELOAD_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("preload")}}catch(e){}`;
+
+// Shift that centres the mark on screen before the wordmark arrives (mark centre is ~249 of 1455 units).
+const CENTRE_MARK = "32.9%";
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const CURTAIN: [number, number, number, number] = [0.76, 0, 0.24, 1];
+
+// The timeline runs once per page load, even if React mounts the component twice.
+let timelineStarted = false;
+
+/**
+ * Logo preloader: the ribbon grows in, slides left as the wordmark wipes in beside it,
+ * then the dark curtain lifts away (taking the logo with it) to reveal the page.
+ */
+export function Preloader() {
+  const root = useRef<HTMLDivElement>(null);
+  const logo = useRef<HTMLDivElement>(null);
+  const mark = useRef<SVGGElement>(null);
+  const word = useRef<SVGGElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    const html = document.documentElement;
+    // Not playing this time (the overlay stays display:none via CSS), or already running:
+    // React's development mode mounts effects twice, and the timeline must only run once.
+    if (!html.classList.contains("preload") || timelineStarted) {
+      return () => {
+        mounted = false;
+      };
+    }
+    timelineStarted = true;
+
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      html.classList.remove("preload");
+      try {
+        sessionStorage.setItem(PRELOAD_KEY, "1");
+      } catch {}
+      window.dispatchEvent(new Event(REVEAL_EVENT));
+    };
+    // Safety net: never keep the page hidden for long, whatever happens below.
+    const failsafe = window.setTimeout(reveal, 6000);
+
+    (async () => {
+      const r = root.current;
+      const l = logo.current;
+      const m = mark.current;
+      const w = word.current;
+      const b = bar.current;
+      if (!r || !l || !m || !w || !b) return reveal();
+      const fonts = document.fonts?.ready ?? Promise.resolve();
+
+      // 1. The ribbon grows in, centred.
+      animate(b, { scaleX: [0, 0.55] }, { duration: 1.1, ease: "easeInOut" });
+      await animate(
+        m,
+        { opacity: [0, 1], scale: [0.6, 1], rotate: [-14, 0], clipPath: ["inset(100% 0 0 0)", "inset(0% 0 0 0)"] },
+        { duration: 0.75, ease: EASE_OUT },
+      );
+
+      // 2. It slides left while the wordmark wipes in.
+      animate(l, { x: [CENTRE_MARK, "0%"] }, { duration: 0.8, ease: EASE_OUT });
+      await animate(
+        w,
+        { opacity: [0, 1], y: [40, 0], clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] },
+        { duration: 0.8, delay: 0.08, ease: EASE_OUT },
+      );
+      await Promise.race([fonts, new Promise((res) => setTimeout(res, 600))]);
+      await animate(b, { scaleX: 1 }, { duration: 0.35, ease: "easeOut" });
+
+      // 3. Curtain lifts, logo travels up a little faster, page is revealed underneath.
+      reveal();
+      window.clearTimeout(failsafe);
+      animate(l, { y: ["0%", "-60%"], opacity: [1, 0] }, { duration: 0.8, ease: CURTAIN });
+      await animate(r, { y: ["0%", "-100%"] }, { duration: 1, ease: CURTAIN });
+      if (mounted) setDone(true);
+    })().catch(reveal);
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  if (done) return null;
+
+  return (
+    <div
+      ref={root}
+      aria-hidden="true"
+      className="preloader fixed inset-0 z-[100] items-center justify-center bg-bg will-change-transform"
+    >
+      <div ref={logo} className="w-[min(70vw,440px)]" style={{ transform: `translateX(${CENTRE_MARK})` }}>
+        <svg viewBox="0 0 1455.29 326.74" className="block h-auto w-full overflow-visible">
+          <g ref={mark} style={{ opacity: 0, transformOrigin: "17% 50%", transformBox: "view-box" }}>
+            <path fill="var(--accent)" fillRule="evenodd" transform={MARK_TRANSFORM} d={MARK_PATH} />
+          </g>
+          <g ref={word} style={{ opacity: 0 }}>
+            <path fill="var(--text)" fillRule="evenodd" transform={WORD_TRANSFORM} d={WORD_PATH} />
+          </g>
+        </svg>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-px bg-line">
+        <div ref={bar} className="h-full origin-left scale-x-0 bg-accent" />
+      </div>
+      <span className="absolute bottom-6 left-5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted sm:left-8">
+        Software engineering studio
+      </span>
+      <span className="absolute bottom-6 right-5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted sm:right-8">
+        Build · Verify · Ship
+      </span>
+    </div>
+  );
+}

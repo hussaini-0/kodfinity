@@ -80,6 +80,21 @@ body {
   animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
+/* Preloader: only shown when the head script adds .preload to <html> */
+.preloader {
+  display: none;
+}
+html.preload .preloader {
+  display: flex;
+}
+html.preload body {
+  overflow: hidden;
+}
+/* Hold entrance animations until the curtain lifts */
+html.preload .rise {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flow,
   .rise {
