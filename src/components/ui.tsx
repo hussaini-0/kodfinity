@@ -41,7 +41,7 @@ export function ButtonLink({
 }) {
   const styles =
     variant === "primary"
-      ? "bg-accent text-bg hover:bg-text"
+      ? "bg-accent text-white hover:bg-text hover:text-bg"
       : "border border-line text-text hover:border-text/60 hover:bg-raise";
   const className = `group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition ${styles}`;
   const inner = (

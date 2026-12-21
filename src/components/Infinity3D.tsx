@@ -61,10 +61,10 @@ export function Infinity3D() {
       );
       group.add(tube);
 
-      // Thin orange wire wrapped along the loop
+      // Thin violet wire wrapped along the loop
       const wire = new THREE.Mesh(
         new THREE.TubeGeometry(curve, 400, 0.36, 10, true),
-        new THREE.MeshBasicMaterial({ color: 0xff6b2c, wireframe: true, transparent: true, opacity: 0.16 }),
+        new THREE.MeshBasicMaterial({ color: 0x7545ff, wireframe: true, transparent: true, opacity: 0.16 }),
       );
       group.add(wire);
 
@@ -73,9 +73,9 @@ export function Infinity3D() {
       const pulses = Array.from({ length: pulseCount }, (_, i) => {
         const m = new THREE.Mesh(
           new THREE.SphereGeometry(i === 0 ? 0.2 : 0.12, 24, 24),
-          new THREE.MeshBasicMaterial({ color: 0xff8a52 }),
+          new THREE.MeshBasicMaterial({ color: 0xa68bff }),
         );
-        const light = new THREE.PointLight(0xff6b2c, i === 0 ? 14 : 6, 4, 1.6);
+        const light = new THREE.PointLight(0x7545ff, i === 0 ? 14 : 6, 4, 1.6);
         m.add(light);
         group.add(m);
         return m;
@@ -86,7 +86,7 @@ export function Infinity3D() {
       const key = new THREE.DirectionalLight(0xffffff, 2.2);
       key.position.set(4, 6, 6);
       scene.add(key);
-      const rim = new THREE.DirectionalLight(0xff6b2c, 3);
+      const rim = new THREE.DirectionalLight(0x7545ff, 3);
       rim.position.set(-6, -3, -4);
       scene.add(rim);
 

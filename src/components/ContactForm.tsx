@@ -104,7 +104,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg transition hover:bg-text disabled:opacity-60"
+          className="rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-white transition hover:bg-text hover:text-bg disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message →"}
         </button>

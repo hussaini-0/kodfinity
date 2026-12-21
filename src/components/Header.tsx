@@ -41,7 +41,7 @@ export function Header() {
             itemStyle="plain"
             hoverEffect="glide"
             indicator="dot"
-            highlightColor="#ff6b2c"
+            highlightColor="#7545ff"
             intro
             collapse="auto"
             ariaLabel="Main"
