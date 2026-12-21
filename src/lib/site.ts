@@ -6,7 +6,8 @@ export const site = {
   url: "https://www.kodfinity.com",
   tagline: "Engineering Beyond Limits.",
   description:
-    "Kodfinity is a software engineering studio. We design, develop and deliver scalable web, mobile, AI and cloud software that turns ambitious ideas into exceptional products.",
+    // Keep between 70 and 160 characters: search engines cut longer descriptions.
+    "Kodfinity is a software engineering studio designing, building and testing web, mobile, AI and cloud software for businesses with real operations.",
   email: "talal@kodfinity.com",
   // PLACEHOLDER: a public phone or WhatsApp number, e.g. "+92 300 0000000". Empty hides it.
   phone: "",
@@ -24,11 +25,14 @@ export const site = {
   // Optional: legal entity name and address used on the Privacy and Terms pages.
   legalName: "Kodfinity",
   legalUpdated: "21 December 2026",
+  // Shown in the footer as "Updated …". Change it when you make a real content update.
+  updated: "December 2026",
 };
 
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/packages", label: "Packages" },
   { href: "/approach", label: "Our Approach" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },

@@ -64,7 +64,9 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-muted sm:px-8">
-          <span>© {site.legalName}. All rights reserved.</span>
+          <span>
+            © 2026 {site.legalName}. All rights reserved. · Updated {site.updated}
+          </span>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy" className="hover:text-text">
               Privacy Policy

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { budgets, services, site, timelines } from "@/lib/site";
+import { packages } from "@/lib/packages";
 import { ButtonLabel, buttonBase } from "./ui";
 
 // Set NEXT_PUBLIC_FORMSPREE_ID (e.g. "xyzabcd") to send enquiries through Formspree.
@@ -55,11 +56,14 @@ function Control({
   );
 }
 
-export function ContactForm({ defaultService }: { defaultService?: string }) {
+export function ContactForm({ defaultService, defaultPackage }: { defaultService?: string; defaultPackage?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
   const initialService = services.find((s) => s.slug === defaultService)?.title ?? "";
+  // Only pre-fill for a package that really exists for that service (the value comes from the address bar).
+  const chosenPackage = defaultService ? packages[defaultService]?.find((p) => p.name === defaultPackage) : undefined;
+  const initialMessage = chosenPackage ? `I'm interested in the ${chosenPackage.name} package for ${initialService}.\n\n` : "";
 
   const a11y = (k: Field) => ({
     id: k,
@@ -176,6 +180,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       <Control id="message" label="Project description" error={errors.message}>
         <textarea
           {...a11y("message")}
+          defaultValue={initialMessage}
           rows={6}
           className={`${input} border-line resize-y`}
           placeholder="What are you building, who is it for, and what should it achieve?"

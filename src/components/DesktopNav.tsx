@@ -174,7 +174,7 @@ export function DesktopNav({ active }: { active: string }) {
                   </button>
                 </li>
               ) : (
-                <li key={item.href} onPointerEnter={hideSoon}>
+                <li key={item.href} onPointerEnter={hideSoon} className={item.href === "/" ? "max-lg:hidden" : undefined}>
                   <Link
                     href={item.href}
                     aria-current={item.href === active ? "page" : undefined}

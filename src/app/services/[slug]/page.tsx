@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { approach, services } from "@/lib/site";
-import { ButtonLink, CtaBand, bookingHref, headingClass } from "@/components/ui";
+import { ButtonLink, CtaBand, headingClass } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { ServiceGlyph } from "@/components/ServiceGlyph";
 
@@ -59,8 +59,8 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
             <p className="rise mt-6 max-w-xl text-xl leading-8 text-text/70 [animation-delay:140ms]">{service.intro}</p>
             <div className="rise mt-8 flex flex-wrap gap-3 [animation-delay:220ms]">
               <ButtonLink href={`/contact?service=${service.slug}`}>Start a Project</ButtonLink>
-              <ButtonLink href={bookingHref()} variant="ghost">
-                Book a consultation
+              <ButtonLink href={`/packages?service=${service.slug}`} variant="ghost">
+                See packages
               </ButtonLink>
             </div>
           </div>

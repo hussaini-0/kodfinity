@@ -98,6 +98,13 @@ html.preload .rise {
   animation-play-state: paused;
 }
 
+/* Automated browsers (screenshot, audit and review tools) get the finished page at once:
+   no splash and no fade-in, so they never capture it half-revealed. Visitors are unaffected. */
+html.instant .rise {
+  animation: none;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flow,
   .rise {

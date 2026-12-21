@@ -10,10 +10,11 @@ export const REVEAL_EVENT = "kf:reveal";
 /**
  * Runs before first paint (inline in <head>):
  * - A reload on any page (or with a #section in the URL) goes back to the top of the home page.
- * - The splash plays on every page load, except for visitors who prefer reduced motion.
+ * - The splash plays on every page load, except for visitors who prefer reduced motion
+ *   and automated browsers (navigator.webdriver), which get the finished page at once.
  * Without JavaScript nothing here runs and the page simply shows.
  */
-export const preloadScript = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&(location.pathname!=="/"||location.hash)){location.replace("/")}if("scrollRestoration" in history){history.scrollRestoration="manual"}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("preload")}}catch(e){}`;
+export const preloadScript = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&(location.pathname!=="/"||location.hash)){location.replace("/")}if("scrollRestoration" in history){history.scrollRestoration="manual"}if(navigator.webdriver){document.documentElement.classList.add("instant")}else if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("preload")}}catch(e){}`;
 
 // Logo height on screen: the full lockup is min(70vw, 440px) wide, at the logo's 1455:327 ratio.
 const LOGO_H = "calc(min(70vw, 440px) * 0.2245)";

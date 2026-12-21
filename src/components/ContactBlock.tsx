@@ -4,7 +4,15 @@ import { Reveal } from "./Reveal";
 import { ButtonLink, bookingHref } from "./ui";
 
 /** The contact section: headline and direct details on the left, the enquiry form on the right. */
-export function ContactBlock({ defaultService, as = "h2" }: { defaultService?: string; as?: "h1" | "h2" }) {
+export function ContactBlock({
+  defaultService,
+  defaultPackage,
+  as = "h2",
+}: {
+  defaultService?: string;
+  defaultPackage?: string;
+  as?: "h1" | "h2";
+}) {
   const Heading = as;
   return (
     <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -57,7 +65,7 @@ export function ContactBlock({ defaultService, as = "h2" }: { defaultService?: s
         </div>
       </Reveal>
       <Reveal delay={0.1}>
-        <ContactForm defaultService={defaultService} />
+        <ContactForm defaultService={defaultService} defaultPackage={defaultPackage} />
       </Reveal>
     </div>
   );

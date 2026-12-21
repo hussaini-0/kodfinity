@@ -9,8 +9,14 @@ export const metadata: Metadata = {
 };
 
 async function WithService({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
-  const { service } = await searchParams;
-  return <ContactBlock as="h1" defaultService={typeof service === "string" ? service : undefined} />;
+  const { service, package: pkg } = await searchParams;
+  return (
+    <ContactBlock
+      as="h1"
+      defaultService={typeof service === "string" ? service : undefined}
+      defaultPackage={typeof pkg === "string" ? pkg : undefined}
+    />
+  );
 }
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
