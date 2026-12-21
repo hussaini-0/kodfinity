@@ -1,37 +1,78 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
+import { nav, services, site } from "@/lib/site";
 import { Logo } from "./Logo";
 
+const heading = "font-mono text-[11px] uppercase tracking-[0.22em] text-muted";
+const link = "block text-sm text-text/75 transition-colors hover:text-accent";
+
 export function Footer() {
+  const socials = site.socials.filter((s) => s.href);
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-8">
-        <div className="space-y-4">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.3fr_1.2fr]">
+        <div className="space-y-5">
           <Logo />
-          <p className="max-w-xs text-sm leading-6 text-muted">{site.tagline}</p>
+          <p className="max-w-xs text-sm leading-6 text-muted">
+            A software engineering studio designing, developing and delivering scalable digital products.
+          </p>
+          <p className="text-lg font-medium tracking-[-0.02em]">{site.tagline}</p>
         </div>
-        <div className="space-y-2.5 text-sm">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Pages</p>
-          {[...nav, { href: "/contact", label: "Contact" }].map((item) => (
-            <Link key={item.href} href={item.href} className="block text-text/80 hover:text-accent">
+
+        <nav aria-label="Footer" className="space-y-3">
+          <p className={heading}>Company</p>
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} className={link}>
               {item.label}
             </Link>
           ))}
+          <Link href="/contact" className={link}>
+            Start a Project
+          </Link>
+        </nav>
+
+        <div className="space-y-3">
+          <p className={heading}>Services</p>
+          {services.map((s) => (
+            <Link key={s.slug} href={`/services/${s.slug}`} className={link}>
+              {s.title}
+            </Link>
+          ))}
         </div>
-        <div className="space-y-2.5 text-sm">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Contact</p>
-          <a href={`mailto:${site.email}`} className="block text-text/80 hover:text-accent">
+
+        <div className="space-y-3">
+          <p className={heading}>Contact</p>
+          <a href={`mailto:${site.email}`} className={link}>
             {site.email}
           </a>
-          <a href={site.portfolio} target="_blank" rel="noreferrer" className="block text-text/80 hover:text-accent">
-            Founder portfolio ↗
-          </a>
+          {site.phone && (
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={link}>
+              {site.phone}
+            </a>
+          )}
+          {site.location && <p className="text-sm text-text/75">{site.location}</p>}
+          {socials.length > 0 && (
+            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-3">
+              {socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-accent">
+                  {s.label} ↗
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
+
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-5 py-5 font-mono text-[11px] uppercase tracking-[0.15em] text-muted sm:px-8">
-          <span>© Kodfinity</span>
-          <span>Build · Verify · Ship</span>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-muted sm:px-8">
+          <span>© {site.legalName}. All rights reserved.</span>
+          <div className="flex gap-6">
+            <Link href="/privacy" className="hover:text-text">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-text">
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

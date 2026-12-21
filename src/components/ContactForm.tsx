@@ -1,36 +1,102 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { services, site } from "@/lib/site";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { budgets, services, site, timelines } from "@/lib/site";
 
-// Set NEXT_PUBLIC_FORMSPREE_ID (e.g. "xyzabcd") to send the form through Formspree.
-// Without it, the form opens the visitor's email app with the message filled in.
+// Set NEXT_PUBLIC_FORMSPREE_ID (e.g. "xyzabcd") to send enquiries through Formspree.
+// Without it, a valid form opens the visitor's email app with the enquiry filled in.
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
 type Status = "idle" | "sending" | "sent" | "error";
+type Field = "name" | "company" | "email" | "service" | "budget" | "timeline" | "message";
+type Errors = Partial<Record<Field, string>>;
 
-const inputClass =
-  "w-full rounded-lg border border-line bg-bg px-4 py-3 text-sm text-text outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/25";
+const input =
+  "w-full rounded-xl border bg-bg px-4 py-3.5 text-[15px] text-text outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-red-400/70";
 
-export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
+function validate(data: FormData): Errors {
+  const v = (k: Field) => String(data.get(k) ?? "").trim();
+  const errors: Errors = {};
+  if (v("name").length < 2) errors.name = "Please enter your full name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) errors.email = "Please enter a valid email address.";
+  if (!v("service")) errors.service = "Please choose a service.";
+  if (!v("budget")) errors.budget = "Please choose an estimated budget.";
+  if (!v("timeline")) errors.timeline = "Please choose a preferred timeline.";
+  if (v("message").length < 20) errors.message = "Please tell us a little more (at least 20 characters).";
+  return errors;
+}
+
+function Control({
+  id,
+  label,
+  optional,
+  error,
+  children,
+}: {
+  id: Field;
+  label: string;
+  optional?: boolean;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-sm font-medium text-text">
+        {label} {optional && <span className="font-normal text-muted">(optional)</span>}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="text-[13px] text-red-300">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function ContactForm({ defaultService }: { defaultService?: string }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Errors>({});
+
+  const initialService = services.find((s) => s.slug === defaultService)?.title ?? "";
+
+  const a11y = (k: Field) => ({
+    id: k,
+    name: k,
+    "aria-invalid": errors[k] ? true : undefined,
+    "aria-describedby": errors[k] ? `${k}-error` : undefined,
+    onChange: () => errors[k] && setErrors((e) => ({ ...e, [k]: undefined })),
+  });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
+    if (data.get("_gotcha")) return; // spam trap
+
+    const found = validate(data);
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) {
+      form.querySelector<HTMLElement>(`#${first}`)?.focus();
+      return;
+    }
 
     if (!FORMSPREE_ID) {
-      const subject = `New project enquiry from ${data.get("name")}`;
+      const g = (k: Field) => String(data.get(k) || "-");
       const body = [
-        `Name: ${data.get("name")}`,
-        `Email: ${data.get("email")}`,
-        `Company: ${data.get("company") || "-"}`,
-        `Interested in: ${data.get("topic")}`,
+        `Name: ${g("name")}`,
+        `Company: ${g("company")}`,
+        `Email: ${g("email")}`,
+        `Service: ${g("service")}`,
+        `Budget: ${g("budget")}`,
+        `Timeline: ${g("timeline")}`,
         "",
-        String(data.get("message")),
+        g("message"),
       ].join("\n");
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
+        `Project enquiry from ${g("name")}`,
+      )}&body=${encodeURIComponent(body)}`;
       return;
     }
 
@@ -51,69 +117,90 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-line bg-surface p-8">
-        <h3 className="text-2xl font-medium text-text">Thanks, your message is on its way.</h3>
-        <p className="mt-2 text-muted">We&apos;ll reply to the email you gave us.</p>
+      <div role="status" className="rounded-3xl border border-line bg-surface p-8 sm:p-10">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">Enquiry received</p>
+        <h3 className="mt-4 text-3xl font-medium tracking-[-0.03em]">Thank you. We&apos;ll be in touch shortly.</h3>
+        <p className="mt-3 text-muted">We usually reply within one to two business days, to the email you provided.</p>
       </div>
     );
   }
 
-  const topics = [...services.map((s) => ({ value: s.slug, label: s.title })), { value: "other", label: "Something else" }];
-
   return (
-    <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block space-y-1.5 text-sm font-medium text-text">
-          <span>Name</span>
-          <input name="name" required autoComplete="name" className={inputClass} placeholder="Your name" />
-        </label>
-        <label className="block space-y-1.5 text-sm font-medium text-text">
-          <span>Email</span>
-          <input name="email" type="email" required autoComplete="email" className={inputClass} placeholder="you@company.com" />
-        </label>
+    <form onSubmit={onSubmit} noValidate className="space-y-6 rounded-3xl border border-line bg-surface p-6 sm:p-9">
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Control id="name" label="Full name" error={errors.name}>
+          <input {...a11y("name")} autoComplete="name" className={`${input} border-line`} placeholder="Jane Doe" />
+        </Control>
+        <Control id="company" label="Company name" optional>
+          <input {...a11y("company")} autoComplete="organization" className={`${input} border-line`} placeholder="Company Ltd." />
+        </Control>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block space-y-1.5 text-sm font-medium text-text">
-          <span>
-            Company <span className="font-normal text-muted">(optional)</span>
-          </span>
-          <input name="company" autoComplete="organization" className={inputClass} placeholder="Company name" />
-        </label>
-        <label className="block space-y-1.5 text-sm font-medium text-text">
-          <span>Interested in</span>
-          <select name="topic" defaultValue={(topics.find((t) => t.value === defaultTopic) ?? topics[0]).label} className={inputClass}>
-            {topics.map((t) => (
-              <option key={t.value} value={t.label}>
-                {t.label}
-              </option>
+      <Control id="email" label="Email address" error={errors.email}>
+        <input {...a11y("email")} type="email" autoComplete="email" className={`${input} border-line`} placeholder="jane@company.com" />
+      </Control>
+      <div className="grid gap-6 sm:grid-cols-3">
+        <Control id="service" label="Required service" error={errors.service}>
+          <select {...a11y("service")} defaultValue={initialService} className={`${input} border-line`}>
+            <option value="" disabled>
+              Select…
+            </option>
+            {services.map((s) => (
+              <option key={s.slug}>{s.title}</option>
+            ))}
+            <option>Not sure yet</option>
+          </select>
+        </Control>
+        <Control id="budget" label="Estimated budget" error={errors.budget}>
+          <select {...a11y("budget")} defaultValue="" className={`${input} border-line`}>
+            <option value="" disabled>
+              Select…
+            </option>
+            {budgets.map((b) => (
+              <option key={b}>{b}</option>
             ))}
           </select>
-        </label>
+        </Control>
+        <Control id="timeline" label="Preferred timeline" error={errors.timeline}>
+          <select {...a11y("timeline")} defaultValue="" className={`${input} border-line`}>
+            <option value="" disabled>
+              Select…
+            </option>
+            {timelines.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </Control>
       </div>
-      <label className="block space-y-1.5 text-sm font-medium text-text">
-        <span>Tell us about your project</span>
+      <Control id="message" label="Project description" error={errors.message}>
         <textarea
-          name="message"
-          required
-          rows={5}
-          className={inputClass}
-          placeholder="What do you want to build, and what problem should it solve?"
+          {...a11y("message")}
+          rows={6}
+          className={`${input} border-line resize-y`}
+          placeholder="What are you building, who is it for, and what should it achieve?"
         />
-      </label>
-      <div className="flex flex-wrap items-center gap-4">
+      </Control>
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <p className="max-w-sm text-xs leading-5 text-muted">
+          By sending this form you agree to our handling of your details as described in our{" "}
+          <a href="/privacy" className="underline underline-offset-2 hover:text-text">
+            Privacy Policy
+          </a>
+          .
+        </p>
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-white transition hover:bg-text hover:text-bg disabled:opacity-60"
+          className="rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-text hover:text-bg disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send message →"}
+          {status === "sending" ? "Sending…" : "Send enquiry →"}
         </button>
-        {status === "error" && (
-          <p className="text-sm text-red-400">
-            Something went wrong. Please email us at {site.email}.
-          </p>
-        )}
       </div>
+      {status === "error" && (
+        <p role="alert" className="text-sm text-red-300">
+          Something went wrong sending your enquiry. Please email us directly at {site.email}.
+        </p>
+      )}
     </form>
   );
 }

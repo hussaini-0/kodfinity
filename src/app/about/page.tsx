@@ -1,64 +1,76 @@
 import type { Metadata } from "next";
-import { reasons, site } from "@/lib/site";
-import { Accent, ButtonLink, CtaBand, Label, PageIntro } from "@/components/ui";
+import { about, reasons } from "@/lib/site";
+import { CtaBand, Label, PageIntro } from "@/components/ui";
+import { Reveal } from "@/components/Reveal";
+import { LogoMark } from "@/components/Logo";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Kodfinity is a software studio with quality assurance at its core.",
+  title: "About Us",
+  description: about.intro,
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageIntro
-        label="About"
+        label="About Us"
         title={
           <>
-            Code with no limits. <Accent>Quality with no shortcuts.</Accent>
+            Complex ideas,
+            <br />
+            engineered to <span className="text-accent">last.</span>
           </>
         }
-        text="Kodfinity was founded by a QA engineer. That shapes how we build: testing is part of every step, not something added at the end."
+        text={about.intro}
       />
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-serif text-[7rem] leading-none text-accent sm:text-[10rem]">∞</p>
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">Kod + infinity</p>
-        </div>
-        <div className="space-y-6 text-lg leading-8 text-text/75 lg:col-span-7">
-          <p>
-            The name joins <span className="text-text">code</span> and <span className="text-text">infinity</span>.
-            We believe software should grow with your business, not hold it back.
-          </p>
-          <p>
-            Our background is finding bugs in other people&apos;s software. Now we build our own, with the same
-            attention to detail: roles, data, permissions, reporting, and what happens when the happy path
-            breaks.
-          </p>
-          <p>
-            Today we build logistics platforms, commerce systems, AI assistants, business dashboards and desktop
-            CAD tools for businesses that want software made for them.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-4">
-            <ButtonLink href="/work">See our work</ButtonLink>
-            <ButtonLink href={site.portfolio} variant="ghost">
-              Founder portfolio
-            </ButtonLink>
-          </div>
+      {/* Mission & vision */}
+      <section className="mx-auto grid max-w-7xl gap-px px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-2">
+        {[
+          { label: "Mission", text: about.mission },
+          { label: "Vision", text: about.vision },
+        ].map((b, i) => (
+          <Reveal key={b.label} delay={i * 0.08} className={`py-6 md:py-0 ${i === 0 ? "md:border-r md:border-line md:pr-12" : "md:pl-12"}`}>
+            <Label>{b.label}</Label>
+            <p className="mt-6 text-2xl leading-[1.4] tracking-[-0.02em] text-text/90 sm:text-3xl">{b.text}</p>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* Philosophy */}
+      <section className="border-y border-line bg-surface/40">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <Label>Engineering philosophy</Label>
+            <LogoMark className="mt-10 hidden h-24 w-auto opacity-90 lg:block" />
+          </Reveal>
+          <ol className="divide-y divide-line border-y border-line lg:col-span-8">
+            {about.philosophy.map((p, i) => (
+              <li key={p.title}>
+                <Reveal delay={i * 0.05} className="grid gap-3 py-8 sm:grid-cols-[60px_1fr_1.3fr] sm:gap-8">
+                  <span className="font-mono text-[11px] text-accent sm:pt-2">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="text-2xl font-medium tracking-[-0.025em]">{p.title}</h2>
+                  <p className="leading-7 text-muted">{p.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <Label>What we value</Label>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-            {reasons.map((r) => (
-              <div key={r.title} className="bg-bg p-8">
-                <h3 className="text-xl font-medium">{r.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted">{r.text}</p>
-              </div>
-            ))}
-          </div>
+      {/* Commitments */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <Reveal>
+          <Label>What we commit to</Label>
+        </Reveal>
+        <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((r, i) => (
+            <Reveal key={r.title} delay={(i % 3) * 0.06}>
+              <h3 className="text-xl font-medium tracking-[-0.02em]">{r.title}</h3>
+              <p className="mt-2 leading-7 text-muted">{r.text}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
 
