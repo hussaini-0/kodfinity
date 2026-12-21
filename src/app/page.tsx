@@ -28,7 +28,7 @@ export default function Home() {
           <div className="rise mt-9 flex flex-wrap justify-center gap-3 [animation-delay:260ms]">
             <ButtonLink href="#services">Explore Our Services</ButtonLink>
             <ButtonLink href="/contact" variant="ghost">
-              Start a project
+              Start a Project
             </ButtonLink>
           </div>
         </div>
@@ -94,7 +94,10 @@ export default function Home() {
           <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {capabilities.map((c) => (
               <li key={c.title}>
-                <p className="font-medium">{c.title}</p>
+                <p className="flex items-center gap-2.5 font-medium">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-mint" />
+                  {c.title}
+                </p>
                 <p className="mt-1 text-sm leading-6 text-muted">{c.text}</p>
               </li>
             ))}
@@ -109,6 +112,7 @@ export default function Home() {
           {reasons.map((r, i) => (
             <li key={r.title} className="bg-bg">
               <Reveal delay={(i % 3) * 0.08} className="group h-full p-7 sm:p-9">
+                <span aria-hidden="true" className="mb-4 block h-px w-8 bg-mint" />
                 <h3 className="text-xl font-medium tracking-[-0.02em]">{r.title}</h3>
                 <p className="mt-3 leading-7 text-muted">{r.text}</p>
               </Reveal>
@@ -150,7 +154,7 @@ export default function Home() {
             <dl className="divide-y divide-line border-y border-line">
               {stack.map((g) => (
                 <div key={g.group} className="grid gap-3 py-6 sm:grid-cols-[200px_1fr] sm:gap-8">
-                  <dt className="text-sm text-muted sm:pt-0.5">{g.group}</dt>
+                  <dt className="font-mono text-xs uppercase tracking-[0.18em] text-mint sm:pt-1.5">{g.group}</dt>
                   <dd className="flex flex-wrap gap-x-6 gap-y-2 text-text/85">
                     {g.items.map((t) => (
                       <span key={t}>{t}</span>

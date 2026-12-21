@@ -35,7 +35,10 @@ export function ServicesBento() {
                 <p className="mt-3 leading-7 text-muted">{s.short}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-sm text-text/80 transition-colors group-hover:text-text">
                   Explore service
-                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                  <span
+                    aria-hidden="true"
+                    className="transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-mint"
+                  >
                     →
                   </span>
                 </span>

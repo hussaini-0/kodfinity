@@ -11,7 +11,10 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /** Service tabs on top, that service's three packages below. Arrow keys move between tabs. */
 export function PackagesExplorer({ initial }: { initial?: string }) {
-  const start = Math.max(0, services.findIndex((s) => s.slug === initial));
+  const start = Math.max(
+    0,
+    services.findIndex((s) => s.slug === initial),
+  );
   const [index, setIndex] = useState(start);
   const service = services[index];
   const list = packages[service.slug] ?? [];
@@ -90,9 +93,14 @@ export function PackagesExplorer({ initial }: { initial?: string }) {
             <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
               {list.map((p) => (
                 <li key={p.name} className={`flex flex-col p-7 sm:p-8 ${p.popular ? "bg-surface" : "bg-bg"}`}>
-                  <div className="flex items-baseline justify-between gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <h3 className="text-xl font-medium tracking-[-0.02em]">{p.name}</h3>
-                    {p.popular && <span className="text-sm text-text/70">Most popular</span>}
+                    {p.popular && (
+                      <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm text-mint">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-mint" />
+                        Most popular
+                      </span>
+                    )}
                   </div>
                   <p className="mt-2 min-h-12 text-sm leading-6 text-muted">{p.bestFor}</p>
                   <p className="mt-6 text-3xl font-medium tracking-[-0.03em]">
@@ -109,8 +117,15 @@ export function PackagesExplorer({ initial }: { initial?: string }) {
                   <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-6">
                     {p.includes.map((item) => (
                       <li key={item} className="flex gap-3 text-sm leading-6 text-text/85">
-                        <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-text/50">
-                          <path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-mint">
+                          <path
+                            d="M3.5 8.5 6.5 11.5 12.5 5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
                         </svg>
                         {item}
                       </li>

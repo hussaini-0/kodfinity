@@ -8,7 +8,12 @@ export function ArchDiagram({ diagram, className = "" }: { diagram: Diagram; cla
   const nodeW = (label: string) => Math.max(56, label.length * 6.4 + 22);
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={diagram.nodes.map((n) => n.label).join(", ")}>
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className={className}
+      role="img"
+      aria-label={diagram.nodes.map((n) => n.label).join(", ")}
+    >
       <defs>
         <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.8" className="fill-text/10" />
@@ -23,7 +28,7 @@ export function ArchDiagram({ diagram, className = "" }: { diagram: Diagram; cla
         return (
           <g key={`${a}-${b}`}>
             <path d={d} fill="none" className="stroke-text/15" strokeWidth={1} />
-            <path d={d} fill="none" className="flow stroke-text/40" strokeWidth={1.4} />
+            <path d={d} fill="none" className="flow stroke-mint/50" strokeWidth={1.4} />
           </g>
         );
       })}

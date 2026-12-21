@@ -6,11 +6,14 @@
   --raise: #1c1c24;
   --line: #2a2a34;
   --text: #f5f5f7;
-  --muted: #8d8d99;
+  --muted: #a1a1aa;
   --accent: #7545ff;
   --accent-soft: rgba(117, 69, 255, 0.14);
   /* Lighter violet for small text: 6.8:1 on the dark background (brand violet is 3.7:1, large text only) */
   --accent-ink: #a389ff;
+  /* Secondary accent, used sparingly: active indicators, focus, connectors, small highlights. 11:1 on the background. */
+  --mint: #5eead4;
+  --mint-soft: rgba(94, 234, 212, 0.12);
 }
 
 @theme inline {
@@ -23,6 +26,8 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
   --font-sans: var(--font-grotesk);
   --font-mono: var(--font-mono-face);
   --font-serif: var(--font-instrument-serif);
@@ -44,7 +49,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
 

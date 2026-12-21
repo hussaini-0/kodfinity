@@ -34,7 +34,7 @@ export const packages: Record<string, Package[]> = {
         "30 days of support",
       ],
       timeline: "8–12 weeks",
-      price: "$5,999",
+      price: "$3,999",
     },
     {
       name: "SaaS Product",
@@ -50,7 +50,7 @@ export const packages: Record<string, Package[]> = {
         "60 days of support",
       ],
       timeline: "12–20 weeks",
-      price: "$11,999",
+      price: "$7,999",
     },
     {
       name: "SaaS Scale",
@@ -82,7 +82,7 @@ export const packages: Record<string, Package[]> = {
         "30 days of support",
       ],
       timeline: "2–3 weeks",
-      price: "$599",
+      price: "$399",
     },
     {
       name: "Business",
@@ -98,7 +98,7 @@ export const packages: Record<string, Package[]> = {
         "60 days of support",
       ],
       timeline: "4–6 weeks",
-      price: "$1,299",
+      price: "$849",
     },
     {
       name: "Web Application",
@@ -113,7 +113,7 @@ export const packages: Record<string, Package[]> = {
         "90 days of support",
       ],
       timeline: "8–14 weeks",
-      price: "$2,999",
+      price: "$1,999",
     },
   ],
   "mobile-app-development": [
@@ -130,7 +130,7 @@ export const packages: Record<string, Package[]> = {
         "30 days of support",
       ],
       timeline: "8–10 weeks",
-      price: "$4,500",
+      price: "$2,999",
     },
     {
       name: "Product",
@@ -146,7 +146,7 @@ export const packages: Record<string, Package[]> = {
         "60 days of support",
       ],
       timeline: "12–16 weeks",
-      price: "$8,500",
+      price: "$5,499",
     },
     {
       name: "Scale",
@@ -178,7 +178,7 @@ export const packages: Record<string, Package[]> = {
         "30 days of support",
       ],
       timeline: "4–6 weeks",
-      price: "$2,500",
+      price: "$1,499",
     },
     {
       name: "Business App",
@@ -194,7 +194,7 @@ export const packages: Record<string, Package[]> = {
         "60 days of support",
       ],
       timeline: "10–16 weeks",
-      price: "$7,500",
+      price: "$4,799",
     },
     {
       name: "Modernisation",
@@ -225,7 +225,7 @@ export const packages: Record<string, Package[]> = {
         "All research and plans are yours to keep",
       ],
       timeline: "2–3 weeks",
-      price: "$799",
+      price: "$499",
     },
     {
       name: "Launch Kit",
@@ -241,7 +241,7 @@ export const packages: Record<string, Package[]> = {
         "30 days of launch support",
       ],
       timeline: "4–6 weeks",
-      price: "$2,499",
+      price: "$1,499",
     },
     {
       name: "Growth Partner",
@@ -255,7 +255,7 @@ export const packages: Record<string, Package[]> = {
         "Cancel with 30 days' notice",
       ],
       timeline: "Monthly",
-      price: "$999 / month",
+      price: "$649 / month",
     },
   ],
 };

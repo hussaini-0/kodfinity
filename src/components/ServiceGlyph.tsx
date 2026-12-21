@@ -3,7 +3,8 @@ import type { GlyphKey } from "@/lib/site";
 
 /**
  * Service illustrations: hand-built 2.5D scenes (dark metallic surfaces, fine borders,
- * one restrained violet accent). Plain SVG, so they stay sharp and cost almost nothing to load.
+ * a restrained violet accent, with
+ * small Electric Mint touches for live states and connections). Plain SVG, so they stay sharp and cost almost nothing to load.
  * Shared gradients live once in <GlyphDefs />, rendered in the root layout.
  * Parts lift slightly when the parent `.group` is hovered.
  */
@@ -19,6 +20,7 @@ const C = {
   uiHi: "#34343f",
   uiLo: "#1b1b23",
   violet: "#7545ff",
+  mint: "#5eead4",
 };
 
 /** Gradients shared by every illustration. Rendered once in the layout (kept out of view, not display:none). */
@@ -50,6 +52,10 @@ export function GlyphDefs() {
         <radialGradient id={`${ID}-shadow`}>
           <stop offset="0" stopColor="#000" stopOpacity="0.6" />
           <stop offset="1" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${ID}-mint-glow`}>
+          <stop offset="0" stopColor="#5eead4" stopOpacity="0.09" />
+          <stop offset="1" stopColor="#5eead4" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${ID}-glow`}>
           <stop offset="0" stopColor="#7545ff" stopOpacity="0.18" />
@@ -119,7 +125,7 @@ function Phone({ accent = false }: { accent?: boolean }) {
   );
 }
 
-function BrowserBar({ w }: { w: number }) {
+function BrowserBar({ w, live = false }: { w: number; live?: boolean }) {
   return (
     <>
       <path d={`M0 18h${w}`} stroke={C.rim} strokeWidth="0.75" />
@@ -127,6 +133,7 @@ function BrowserBar({ w }: { w: number }) {
         <circle key={cx} cx={cx} cy={9} r={2.2} fill={C.uiHi} />
       ))}
       <rect x={w / 2 - 40} y={5} width={80} height={8} rx={4} fill={C.uiLo} stroke={C.rim} strokeWidth="0.5" />
+      {live && <circle cx={w / 2 - 34} cy={9} r={1.6} fill={C.mint} />}
     </>
   );
 }
@@ -161,7 +168,7 @@ const glyphs: Record<GlyphKey, ReactNode> = {
       <g transform="translate(22 48)">
         <g className={`${lift} group-hover:-translate-y-1.5`}>
           <Slab x={0} y={0} w={248} h={150} r={10} />
-          <BrowserBar w={248} />
+          <BrowserBar w={248} live />
           <rect x={8} y={25} width={232} height={117} rx={6} fill={url("screen")} stroke={C.rim} strokeWidth="0.5" />
           {/* Sidebar */}
           <path d="M54 25v117" stroke={C.rim} strokeWidth="0.75" />
@@ -265,16 +272,18 @@ const glyphs: Record<GlyphKey, ReactNode> = {
         <path d="M194 80v34l-34 18V98z" fill="#1c1c24" stroke={C.uiHi} strokeWidth="0.75" strokeLinejoin="round" />
         <path d="M160 62l34 18-34 18-34-18z" stroke="#a389ff" strokeWidth="0.75" strokeLinejoin="round" />
       </g>
-      <path d="M118 140h84" stroke="#8a8a98" strokeOpacity="0.5" strokeWidth="0.75" strokeDasharray="2 3" />
+      <path d="M118 140h84" stroke={C.mint} strokeOpacity="0.55" strokeWidth="0.75" strokeDasharray="2 3" />
+      <path d="M118 137v6M202 137v6" stroke={C.mint} strokeOpacity="0.55" strokeWidth="0.75" />
     </>
   ),
 
   saas: (
     <>
       <ellipse cx="160" cy="110" rx="140" ry="85" fill={url("glow")} />
+      <ellipse cx="176" cy="150" rx="110" ry="60" fill={url("mint-glow")} />
       <Shadow cx={160} cy={206} rx={130} ry={9} />
       {/* Connectors */}
-      <g stroke="#4a4a5a" strokeWidth="1" strokeDasharray="3 3">
+      <g stroke={C.mint} strokeOpacity="0.45" strokeWidth="1" strokeDasharray="3 3">
         <path d="M100 110h20" />
         <path d="M216 80h16" />
         <path d="M168 158v14" />
@@ -284,7 +293,7 @@ const glyphs: Record<GlyphKey, ReactNode> = {
         [224, 80],
         [168, 165],
       ].map(([cx, cy]) => (
-        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={2.5} fill={C.violet} />
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={2.5} fill={C.mint} />
       ))}
       {/* Subscription plans */}
       <g transform="translate(14 66)">
@@ -411,7 +420,8 @@ const glyphs: Record<GlyphKey, ReactNode> = {
         <g key={cx}>
           <path d={`M${cx} ${cy - 6}v-20`} stroke="#6a6a7a" strokeWidth="1" />
           <path d={`M${cx} ${cy - 26}h12l-3 4 3 4h-12z`} fill={C.uiHi} />
-          <circle cx={cx} cy={cy} r={4} fill="#101014" stroke="#8a8a98" strokeWidth="1" />
+          <circle cx={cx} cy={cy} r={4} fill="#101014" stroke={cx === 120 ? C.mint : "#8a8a98"} strokeWidth="1" />
+          {cx === 120 && <circle cx={cx} cy={cy} r={1.6} fill={C.mint} />}
         </g>
       ))}
     </>

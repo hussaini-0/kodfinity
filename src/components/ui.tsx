@@ -10,7 +10,7 @@ export function Accent({ children }: { children: ReactNode }) {
 export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <p className={`font-mono text-[11px] uppercase tracking-[0.24em] text-muted ${className}`}>
-      <span className="mr-2.5 inline-block h-px w-6 translate-y-[-3px] bg-accent align-middle" />
+      <span className="mr-2.5 inline-block h-px w-6 translate-y-[-3px] bg-mint align-middle" />
       {children}
     </p>
   );
@@ -26,7 +26,15 @@ export function Label({ children, className = "" }: { children: ReactNode; class
 export const headingClass = "text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-balance sm:text-5xl";
 
 /** Section heading: a title and optional lead text. No eyebrow, no numbering. */
-export function SectionHead({ title, lead, className = "" }: { title: ReactNode; lead?: ReactNode; className?: string }) {
+export function SectionHead({
+  title,
+  lead,
+  className = "",
+}: {
+  title: ReactNode;
+  lead?: ReactNode;
+  className?: string;
+}) {
   return (
     <Reveal className={className}>
       <h2 className={`max-w-4xl ${headingClass}`}>{title}</h2>
@@ -57,7 +65,8 @@ export const buttonBase =
   "group relative isolate inline-flex overflow-hidden rounded-full text-sm font-medium transition-colors duration-500 hover:text-bg";
 const sweep =
   "pointer-events-none absolute inset-0 -z-10 origin-bottom scale-y-0 rounded-[inherit] bg-text transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 motion-reduce:transition-none";
-const roll = "flex items-center gap-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+const roll =
+  "flex items-center gap-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
 export function ButtonLabel({ children, arrow = true }: { children: ReactNode; arrow?: boolean }) {
   const content = (
@@ -70,8 +79,13 @@ export function ButtonLabel({ children, arrow = true }: { children: ReactNode; a
     <>
       <span aria-hidden="true" className={sweep} />
       <span className="relative block overflow-hidden">
-        <span className={`${roll} group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0`}>{content}</span>
-        <span aria-hidden="true" className={`${roll} absolute inset-0 translate-y-full group-hover:translate-y-0 motion-reduce:hidden`}>
+        <span className={`${roll} group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0`}>
+          {content}
+        </span>
+        <span
+          aria-hidden="true"
+          className={`${roll} absolute inset-0 translate-y-full group-hover:translate-y-0 motion-reduce:hidden`}
+        >
           {content}
         </span>
       </span>
@@ -90,7 +104,8 @@ export function ButtonLink({
   variant?: "primary" | "ghost";
   className?: string;
 }) {
-  const styles = variant === "primary" ? "bg-accent text-white" : "border border-line text-text hover:border-text";
+  const styles =
+    variant === "primary" ? "bg-accent text-white" : "border border-line text-text hover:border-mint hover:text-mint";
   const cls = `${buttonBase} px-6 py-3.5 ${styles} ${className}`;
   const inner = <ButtonLabel>{children}</ButtonLabel>;
   if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) {

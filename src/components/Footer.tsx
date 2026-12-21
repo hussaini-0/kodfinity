@@ -3,7 +3,7 @@ import { nav, services, site } from "@/lib/site";
 import { Logo } from "./Logo";
 
 const heading = "text-sm font-medium text-text";
-const link = "block text-sm text-muted transition-colors hover:text-text";
+const link = "block text-sm text-muted transition-colors hover:text-mint";
 
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
@@ -62,7 +62,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm text-muted transition-colors hover:text-text"
+                  className="text-sm text-muted transition-colors hover:text-mint"
                 >
                   {s.label} ↗
                 </a>
@@ -78,13 +78,13 @@ export function Footer() {
             © 2026 {site.legalName}. All rights reserved. · Updated {site.updated}
           </span>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/privacy" className="hover:text-text">
+            <Link href="/privacy" className="hover:text-mint">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-text">
+            <Link href="/terms" className="hover:text-mint">
               Terms &amp; Conditions
             </Link>
-            <Link href="/cookies" className="hover:text-text">
+            <Link href="/cookies" className="hover:text-mint">
               Cookie Policy
             </Link>
           </div>

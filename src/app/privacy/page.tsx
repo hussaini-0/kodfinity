@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <div>
         <h2>Who we are</h2>
         <p>
-          {site.legalName} is a software engineering studio
+          {site.legalName} is a product engineering and launch studio
           {site.location ? ` based in ${site.location}` : ""}. For any privacy question, contact{" "}
           <a href={mail("Privacy question")} className={link}>
             {site.email}

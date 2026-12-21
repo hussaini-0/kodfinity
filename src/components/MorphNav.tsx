@@ -96,7 +96,11 @@ export function MorphNav({ active, onOpenChange }: { active: string; onOpenChang
           open ? "fixed inset-x-3 top-3" : "relative"
         }`}
       >
-        <motion.div layout="position" transition={MORPH} className={`flex items-center ${open ? "justify-between py-2 pl-5 pr-2" : ""}`}>
+        <motion.div
+          layout="position"
+          transition={MORPH}
+          className={`flex items-center ${open ? "justify-between py-2 pl-5 pr-2" : ""}`}
+        >
           {open && (
             <motion.span
               className="text-sm text-muted"
@@ -162,7 +166,7 @@ export function MorphNav({ active, onOpenChange }: { active: string; onOpenChang
                         }`}
                       >
                         {item.label}
-                        {current && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />}
+                        {current && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-mint" />}
                       </Link>
                     </motion.li>
                   );
@@ -181,7 +185,10 @@ export function MorphNav({ active, onOpenChange }: { active: string; onOpenChang
                 >
                   <ButtonLabel>Start a Project</ButtonLabel>
                 </Link>
-                <a href={`mailto:${site.email}`} className="text-sm text-muted underline-offset-4 hover:text-text hover:underline">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="text-sm text-muted underline-offset-4 hover:text-text hover:underline"
+                >
                   {site.email}
                 </a>
               </motion.div>

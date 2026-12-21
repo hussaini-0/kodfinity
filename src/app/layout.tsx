@@ -6,7 +6,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Preloader, preloadScript } from "@/components/Preloader";
 import { GlyphDefs } from "@/components/ServiceGlyph";
-import { site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import "./globals.css";
 
 // Variable font with an optical-size axis: headlines get the tighter display cut automatically.
@@ -76,6 +76,8 @@ const organization = {
   url: site.url,
   logo: `${site.url}/brand/kodfinity-symbol.png`,
   slogan: site.tagline,
+  description: site.description,
+  knowsAbout: services.map((s) => s.title),
   email: site.email,
   sameAs: site.socials.map((s) => s.href).filter(Boolean),
 };

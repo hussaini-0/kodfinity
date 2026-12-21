@@ -35,6 +35,7 @@ export function Preloader() {
   const word = useRef<SVGGElement>(null);
   const wordBox = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  const glow = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -66,12 +67,14 @@ export function Preloader() {
       const m = mark.current;
       const w = word.current;
       const b = bar.current;
+      const g = glow.current;
       const wb = wordBox.current;
       if (!r || !l || !m || !w || !b || !wb) return reveal();
       const fonts = document.fonts?.ready ?? Promise.resolve();
 
       // 1. The ribbon grows in, centred.
       animate(b, { scaleX: [0, 0.55] }, { duration: 1.1, ease: "easeInOut" });
+      if (g) animate(g, { opacity: [0, 1], scale: [0.7, 1] }, { duration: 1.4, ease: EASE_OUT });
       await animate(
         m,
         { opacity: [0, 1], scale: [0.6, 1], rotate: [-14, 0], clipPath: ["inset(100% 0 0 0)", "inset(0% 0 0 0)"] },
@@ -110,7 +113,12 @@ export function Preloader() {
       aria-hidden="true"
       className="preloader fixed inset-x-0 top-0 z-[100] h-dvh items-center justify-center bg-bg will-change-transform"
     >
-      <div ref={logo} className="flex items-center">
+      {/* Soft Electric Mint light behind the logo, fading in with the mark */}
+      <div
+        ref={glow}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[46vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 bg-[radial-gradient(closest-side,rgba(94,234,212,0.26),rgba(94,234,212,0.08)_50%,rgba(117,69,255,0.06)_70%,transparent)] blur-2xl"
+      />
+      <div ref={logo} className="relative flex items-center">
         {/* Mark on its own, cropped to the ribbon */}
         <svg viewBox="0 0 455 326.74" className="block w-auto shrink-0 overflow-visible" style={{ height: LOGO_H }}>
           <g ref={mark} style={{ opacity: 0, transformOrigin: "50% 50%", transformBox: "view-box" }}>
@@ -131,8 +139,12 @@ export function Preloader() {
           </div>
         </div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-px bg-line">
-        <div ref={bar} className="h-full origin-left scale-x-0 bg-accent" />
+      <div className="absolute inset-x-0 bottom-0 h-[2px] bg-line">
+        {/* Violet progress with an Electric Mint leading edge (the gradient scales with the bar, so the tip stays mint) */}
+        <div
+          ref={bar}
+          className="h-full origin-left scale-x-0 bg-[linear-gradient(90deg,var(--accent)_0%,var(--accent)_45%,var(--mint)_100%)] shadow-[0_0_14px_rgba(94,234,212,0.6)]"
+        />
       </div>
     </div>
   );

@@ -29,9 +29,7 @@ export function DesktopNav({ active }: { active: string }) {
   useEffect(() => {
     const row = rowRef.current;
     if (!row) return undefined;
-    const ro = new ResizeObserver(() =>
-      setPillW(Math.ceil(row.getBoundingClientRect().width) + 10),
-    );
+    const ro = new ResizeObserver(() => setPillW(Math.ceil(row.getBoundingClientRect().width) + 10));
     ro.observe(row);
     return () => ro.disconnect();
   }, []);
@@ -68,9 +66,7 @@ export function DesktopNav({ active }: { active: string }) {
     if (!open) return undefined;
     if (focusFirst.current) {
       focusFirst.current = false;
-      requestAnimationFrame(() =>
-        rootRef.current?.querySelector<HTMLElement>(`[data-panel] a`)?.focus(),
-      );
+      requestAnimationFrame(() => rootRef.current?.querySelector<HTMLElement>(`[data-panel] a`)?.focus());
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -87,19 +83,12 @@ export function DesktopNav({ active }: { active: string }) {
       href === active ? "text-text" : "text-text/60 hover:text-text"
     }`;
   const dot = (
-    <span
-      aria-hidden="true"
-      className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
-    />
+    <span aria-hidden="true" className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-mint" />
   );
 
   return (
     // The slot keeps the closed pill's size in the header; the pill itself grows out of it without moving the layout.
-    <div
-      ref={slotRef}
-      className="relative h-11 shrink-0"
-      style={{ width: pillW ?? undefined }}
-    >
+    <div ref={slotRef} className="relative h-11 shrink-0" style={{ width: pillW ?? undefined }}>
       <motion.div
         ref={rootRef}
         layout
@@ -111,15 +100,10 @@ export function DesktopNav({ active }: { active: string }) {
         onPointerLeave={hideSoon}
         onPointerEnter={() => window.clearTimeout(closeTimer.current)}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null))
-            setOpen(false);
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
         }}
         className={`absolute right-0 top-0 z-50 overflow-hidden border border-line bg-surface/80 backdrop-blur-md ${
-          open
-            ? "bg-surface/95 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]"
-            : pillW
-              ? ""
-              : "relative"
+          open ? "bg-surface/95 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]" : pillW ? "" : "relative"
         }`}
       >
         <motion.nav
@@ -131,11 +115,7 @@ export function DesktopNav({ active }: { active: string }) {
           <ul ref={rowRef} className="flex shrink-0 items-center">
             {nav.map((item) =>
               item.href === "/services" ? (
-                <li
-                  key={item.href}
-                  className="flex items-center"
-                  onPointerEnter={show}
-                >
+                <li key={item.href} className="flex items-center" onPointerEnter={show}>
                   <Link
                     href={item.href}
                     aria-current={item.href === active ? "page" : undefined}
@@ -174,7 +154,11 @@ export function DesktopNav({ active }: { active: string }) {
                   </button>
                 </li>
               ) : (
-                <li key={item.href} onPointerEnter={hideSoon} className={item.href === "/" ? "max-lg:hidden" : undefined}>
+                <li
+                  key={item.href}
+                  onPointerEnter={hideSoon}
+                  className={item.href === "/" ? "max-lg:hidden" : undefined}
+                >
                   <Link
                     href={item.href}
                     aria-current={item.href === active ? "page" : undefined}
@@ -223,12 +207,8 @@ export function DesktopNav({ active }: { active: string }) {
                       <ServiceGlyph name={s.glyph} className="w-14" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-medium text-text">
-                        {s.title}
-                      </span>
-                      <span className="mt-0.5 block text-sm leading-5 text-muted">
-                        {s.short}
-                      </span>
+                      <span className="block text-sm font-medium text-text">{s.title}</span>
+                      <span className="mt-0.5 block text-sm leading-5 text-muted">{s.short}</span>
                     </span>
                   </Link>
                 </motion.li>
@@ -241,19 +221,13 @@ export function DesktopNav({ active }: { active: string }) {
               transition={{ delay: 0.16, duration: 0.45, ease: EASE }}
             >
               <div>
-                <p className="text-xl font-medium tracking-[-0.02em]">
-                  Not sure where to start?
-                </p>
+                <p className="text-xl font-medium tracking-[-0.02em]">Not sure where to start?</p>
                 <p className="mt-2 text-sm leading-6 text-muted">
-                  Tell us the problem. We&apos;ll suggest the right mix of
-                  services in a free consultation.
+                  Tell us the problem. We&apos;ll suggest the right mix of services in a free consultation.
                 </p>
               </div>
               <div className="space-y-3 text-sm">
-                <a
-                  href={bookingHref()}
-                  className="block font-medium text-text underline-offset-4 hover:underline"
-                >
+                <a href={bookingHref()} className="block font-medium text-text underline-offset-4 hover:underline">
                   Book a consultation →
                 </a>
                 <Link

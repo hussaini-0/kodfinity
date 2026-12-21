@@ -30,7 +30,11 @@ export default function AboutPage() {
           { label: "Mission", text: about.mission },
           { label: "Vision", text: about.vision },
         ].map((b, i) => (
-          <Reveal key={b.label} delay={i * 0.08} className={`py-6 md:py-0 ${i === 0 ? "md:border-r md:border-line md:pr-12" : "md:pl-12"}`}>
+          <Reveal
+            key={b.label}
+            delay={i * 0.08}
+            className={`py-6 md:py-0 ${i === 0 ? "md:border-r md:border-line md:pr-12" : "md:pl-12"}`}
+          >
             <h2 className="font-medium">{b.label}</h2>
             <p className="mt-3 text-xl leading-8 tracking-[-0.01em] text-text/85">{b.text}</p>
           </Reveal>
@@ -65,6 +69,7 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 0.06}>
+              <span aria-hidden="true" className="mb-4 block h-px w-8 bg-mint" />
               <h3 className="text-xl font-medium tracking-[-0.02em]">{r.title}</h3>
               <p className="mt-2 leading-7 text-muted">{r.text}</p>
             </Reveal>

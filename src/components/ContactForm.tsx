@@ -24,7 +24,8 @@ function validate(data: FormData): Errors {
   if (!v("service")) errors.service = "Please choose a service.";
   if (!v("budget")) errors.budget = "Please choose an estimated budget.";
   if (!v("timeline")) errors.timeline = "Please choose a preferred timeline.";
-  if (v("message").length < 20) errors.message = "Please tell us a little more (at least 20 characters).";
+  if (v("message").length > 5000) errors.message = "Please keep this under 5,000 characters.";
+  else if (v("message").length < 20) errors.message = "Please tell us a little more (at least 20 characters).";
   return errors;
 }
 
@@ -137,11 +138,12 @@ export function ContactForm({ defaultService, defaultPackage }: { defaultService
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-6 sm:grid-cols-2">
         <Control id="name" label="Full name" error={errors.name}>
-          <input {...a11y("name")} autoComplete="name" className={`${input} border-line`} placeholder="Jane Doe" />
+          <input {...a11y("name")} maxLength={100} autoComplete="name" className={`${input} border-line`} placeholder="Jane Doe" />
         </Control>
         <Control id="company" label="Company name" optional>
           <input
             {...a11y("company")}
+            maxLength={120}
             autoComplete="organization"
             className={`${input} border-line`}
             placeholder="Company Ltd."
@@ -151,6 +153,7 @@ export function ContactForm({ defaultService, defaultPackage }: { defaultService
       <Control id="email" label="Email address" error={errors.email}>
         <input
           {...a11y("email")}
+          maxLength={254}
           type="email"
           autoComplete="email"
           className={`${input} border-line`}
@@ -193,6 +196,7 @@ export function ContactForm({ defaultService, defaultPackage }: { defaultService
       <Control id="message" label="Project description" error={errors.message}>
         <textarea
           {...a11y("message")}
+          maxLength={5000}
           defaultValue={initialMessage}
           rows={6}
           className={`${input} border-line resize-y`}

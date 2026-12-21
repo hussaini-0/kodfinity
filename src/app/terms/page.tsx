@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: `Terms and conditions for using the ${site.name} website.`,
+  description: `Terms and conditions for using the ${site.name} website, including how projects, payments and refunds work.`,
   alternates: { canonical: "/terms" },
 };
 

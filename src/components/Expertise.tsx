@@ -12,7 +12,12 @@ export function Expertise() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-      <div role="tablist" aria-label="Engineering capabilities" aria-orientation="vertical" className="flex flex-col border-t border-line">
+      <div
+        role="tablist"
+        aria-label="Engineering capabilities"
+        aria-orientation="vertical"
+        className="flex flex-col border-t border-line"
+      >
         {expertise.map((e, i) => {
           const on = i === active;
           return (
@@ -35,19 +40,23 @@ export function Expertise() {
               tabIndex={on ? 0 : -1}
               className="group flex items-center gap-5 border-b border-line py-5 text-left"
             >
-              <span className={`flex-1 text-xl tracking-[-0.015em] transition-colors ${on ? "text-text" : "text-text/50 group-hover:text-text/80"}`}>
+              <span
+                className={`flex-1 text-xl tracking-[-0.015em] transition-colors ${on ? "text-text" : "text-text/50 group-hover:text-text/80"}`}
+              >
                 {e.title}
               </span>
-              <span
-                aria-hidden="true"
-                className={`h-px bg-text transition-all duration-500 ${on ? "w-10" : "w-0"}`}
-              />
+              <span aria-hidden="true" className={`h-px bg-mint transition-all duration-500 ${on ? "w-10" : "w-0"}`} />
             </button>
           );
         })}
       </div>
 
-      <div id="exp-panel" role="tabpanel" aria-labelledby={`exp-tab-${active}`} className="rounded-3xl border border-line bg-surface p-6 sm:p-9">
+      <div
+        id="exp-panel"
+        role="tabpanel"
+        aria-labelledby={`exp-tab-${active}`}
+        className="rounded-3xl border border-line bg-surface p-6 sm:p-9"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -62,7 +71,7 @@ export function Expertise() {
               <ul className="space-y-2">
                 {item.points.map((p) => (
                   <li key={p} className="flex gap-3 text-sm text-muted">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-text/50" aria-hidden="true" />
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-mint" aria-hidden="true" />
                     {p}
                   </li>
                 ))}

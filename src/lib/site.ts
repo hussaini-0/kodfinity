@@ -438,7 +438,7 @@ export const stack = [
     group: "Backend",
     items: ["Node.js", "NestJS", "Python", "REST", "GraphQL"],
   },
-  { group: "Mobile", items: ["Flutter", "React Native", "Dart", "Firebase"] },
+  { group: "Mobile", items: ["Flutter", "React Native", "Kotlin", "Dart", "Firebase"] },
   {
     group: "Databases",
     items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"],
@@ -549,5 +549,5 @@ export const about = {
   ],
 };
 
-export const budgets = ["Under $5,000", "$5,000 – $15,000", "$15,000 – $40,000", "$40,000+", "Not sure yet"];
+export const budgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $15,000", "$15,000 – $40,000", "$40,000+", "Not sure yet"];
 export const timelines = ["As soon as possible", "Within 1–3 months", "Within 3–6 months", "Flexible"];

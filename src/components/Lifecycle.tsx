@@ -36,7 +36,9 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
       <div className="hidden lg:block">
         <div className="sticky top-32">
           <div className="flex items-baseline gap-3 text-sm text-muted">
-            <span className="text-7xl font-medium tracking-[-0.04em] text-text tabular-nums">{String(active + 1).padStart(2, "0")}</span>
+            <span className="text-7xl font-medium tracking-[-0.04em] text-text tabular-nums">
+              {String(active + 1).padStart(2, "0")}
+            </span>
             <span>/ {String(approach.length).padStart(2, "0")}</span>
           </div>
           <p key={stage.title} className="rise mt-4 text-3xl font-medium tracking-[-0.03em]">
@@ -50,7 +52,7 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
             {approach.map((s, i) => (
               <span
                 key={s.title}
-                className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= active ? "bg-text" : "bg-line"}`}
+                className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= active ? "bg-mint" : "bg-line"}`}
               />
             ))}
           </div>
@@ -77,7 +79,7 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
             >
               <span
                 className={`absolute left-0 top-[34px] grid h-[15px] w-[15px] place-items-center rounded-full border transition-colors duration-500 ${
-                  i <= active ? "border-text bg-text" : "border-line bg-bg"
+                  i === active ? "border-mint bg-mint" : i < active ? "border-text bg-text" : "border-line bg-bg"
                 }`}
                 aria-hidden="true"
               >
@@ -88,14 +90,14 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
                   i === active ? "border-line bg-surface" : "border-transparent"
                 }`}
               >
-                <h3 className={`text-xl font-medium tracking-[-0.02em] transition-colors ${i <= active ? "text-text" : "text-text/50"}`}>
+                <h3
+                  className={`text-xl font-medium tracking-[-0.02em] transition-colors ${i <= active ? "text-text" : "text-text/50"}`}
+                >
                   {s.title}
                 </h3>
                 <p className="mt-3 leading-7 text-text/70">{s.text}</p>
                 <p className="mt-3 text-sm leading-6 text-text/80">{s.benefit}</p>
-                {detailed && (
-                  <p className="mt-4 text-sm leading-6 text-muted">You receive: {s.outputs.join(", ")}.</p>
-                )}
+                {detailed && <p className="mt-4 text-sm leading-6 text-muted">You receive: {s.outputs.join(", ")}.</p>}
               </div>
             </li>
           ))}

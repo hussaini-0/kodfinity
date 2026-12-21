@@ -7,6 +7,13 @@ import { ButtonLink, CtaBand, headingClass } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { ServiceGlyph } from "@/components/ServiceGlyph";
 
+/** Shorten to `max` characters at a word boundary, ending with an ellipsis, for search descriptions. */
+function clip(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:]$/, "")}…`;
+}
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -17,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   if (!service) return {};
   return {
     title: service.title,
-    description: `${service.short} ${service.intro}`.slice(0, 158),
+    description: clip(`${service.short} ${service.intro}`, 158),
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: { title: `${service.title} | Kodfinity`, description: service.short },
   };
@@ -79,6 +86,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
         <div className="mt-10 grid gap-px border-y border-line bg-line md:grid-cols-3">
           {service.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.08} className="bg-bg p-7 sm:p-9">
+              <span aria-hidden="true" className="mb-4 block h-px w-8 bg-mint" />
               <h3 className="text-xl font-medium tracking-[-0.02em]">{o.title}</h3>
               <p className="mt-3 leading-7 text-muted">{o.text}</p>
             </Reveal>
@@ -93,7 +101,8 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
             <h2 className={headingClass}>What we deliver.</h2>
             <ul className="mt-8 divide-y divide-line border-y border-line">
               {service.scope.map((item) => (
-                <li key={item} className="py-4 text-xl tracking-[-0.01em]">
+                <li key={item} className="flex items-center gap-4 py-4 text-xl tracking-[-0.01em]">
+                  <span aria-hidden="true" className="h-px w-4 shrink-0 bg-mint" />
                   {item}
                 </li>
               ))}
@@ -111,7 +120,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
             <p className="mt-10 max-w-md text-sm leading-6 text-muted">
               Every engagement follows our seven-stage process, from {approach[0].title.toLowerCase()} to{" "}
               {approach[approach.length - 1].title.toLowerCase()}.{" "}
-              <Link href="/approach" className="text-text underline underline-offset-4 hover:text-muted">
+              <Link href="/approach" className="text-text underline decoration-mint underline-offset-4 hover:text-mint">
                 See how we work
               </Link>
             </p>
@@ -131,6 +140,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
           {capabilities.map((c, i) => (
             <Reveal key={c.title} delay={(i % 5) * 0.06} className="bg-bg p-6 sm:p-7">
               <li>
+                <span aria-hidden="true" className="mb-4 block h-1.5 w-1.5 rounded-full bg-mint" />
                 <h3 className="font-medium">{c.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{c.text}</p>
               </li>

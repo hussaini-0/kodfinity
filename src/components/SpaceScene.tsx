@@ -64,6 +64,8 @@ const ribbonVertex = /* glsl */ `
     gl_Position = projectionMatrix * mv;
     gl_PointSize = (1.4 + aRand * 1.6) * uPixelRatio * (22.0 / -mv.z);
     vColor = mix(vec3(0.46, 0.27, 1.0), vec3(1.0), smoothstep(0.2, 2.2, position.y) * 0.85);
+    // About 12% of the particles are Electric Mint (#5EEAD4), scattered through the violet.
+    vColor = mix(vColor, vec3(0.37, 0.92, 0.83), step(0.88, fract(aRand * 37.0)));
     vAlpha = (0.35 + 0.65 * e) * (0.7 + 0.3 * sin(uTime * 3.0 + aRand * 80.0));
   }
 `;
@@ -213,12 +215,15 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
       const arms = 4;
       const twist = 0.62;
       const c = new THREE.Color();
+      const mint = new THREE.Color("#5eead4");
       for (let i = 0; i < total; i++) {
         const core = i < total * 0.14;
         // Radius: a bright compact core plus arms that thin out with distance.
         const r = core ? 0.2 + Math.pow(Math.random(), 1.6) * 1.6 : 1.0 + Math.pow(Math.random(), 1.35) * 8.6;
         const arm = Math.floor(Math.random() * arms);
-        const spread = core ? Math.PI : (0.18 + r * 0.035) * (Math.random() - 0.5) * 2 * (Math.random() < 0.25 ? 2.6 : 1);
+        const spread = core
+          ? Math.PI
+          : (0.18 + r * 0.035) * (Math.random() - 0.5) * 2 * (Math.random() < 0.25 ? 2.6 : 1);
         radius[i] = r;
         angle[i] = (arm / arms) * Math.PI * 2 + Math.log(r + 1) / twist + spread;
         speed[i] = 0.045 + 0.09 / (r + 0.6);
@@ -226,6 +231,7 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
         rand[i] = Math.random();
         position[i * 3 + 1] = (Math.random() - 0.5) * (core ? 0.35 : 0.12) * Math.exp(-r * 0.15);
         colorAt(r + (Math.random() - 0.5) * 0.8, c);
+        if (!core && Math.random() < 0.14) c.lerp(mint, 0.92);
         const bright = 0.7 + Math.random() * 0.5;
         color[i * 3] = c.r * bright;
         color[i * 3 + 1] = c.g * bright;
@@ -273,7 +279,13 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
       const ss = new Float32Array(starCount);
       const sr = new Float32Array(starCount);
       const sc = new Float32Array(starCount * 3);
-      const tint = [new THREE.Color("#ffffff"), new THREE.Color("#cfd8ff"), new THREE.Color("#d9ccff"), new THREE.Color("#fff1dc")];
+      const tint = [
+        new THREE.Color("#ffffff"),
+        new THREE.Color("#cfd8ff"),
+        new THREE.Color("#d9ccff"),
+        new THREE.Color("#fff1dc"),
+        new THREE.Color("#c4f7ee"),
+      ];
       for (let i = 0; i < starCount; i++) {
         const u = Math.random() * 2 - 1;
         const th = Math.random() * Math.PI * 2;
@@ -297,13 +309,16 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
       const stars = new THREE.Points(starGeo, pointMat(starVertex));
       scene.add(stars);
 
-      // Nebula dust: large, very soft clouds of violet and blue behind the galaxy
-      const clouds: [number, number, number, number, string][] = [
-        [-12, 4, -26, 11, "#5b3df0"],
-        [10, 5, -28, 12, "#2f46d8"],
-        [0, 8, -34, 14, "#7545ff"],
-        [18, 1, -24, 9, "#8a5cff"],
-        [-20, 0, -24, 10, "#2438a8"],
+      // Nebula dust: large, very soft clouds behind the galaxy. Mostly violet and blue,
+      // with two Electric Mint clouds (upper left, right) as a secondary accent.
+      // [x, y, z, spread, colour, strength]
+      const clouds: [number, number, number, number, string, number][] = [
+        [-12, 4, -26, 11, "#5b3df0", 1],
+        [10, 5, -28, 12, "#2f46d8", 1],
+        [0, 8, -34, 14, "#7545ff", 1],
+        [18, 3, -24, 10, "#2fc9b4", 1.5],
+        [-17, 10, -30, 9, "#2fc9b4", 1.3],
+        [-20, 0, -24, 10, "#2438a8", 1],
       ];
       const perCloud = small ? 120 : 220;
       const np = new Float32Array(clouds.length * perCloud * 3);
@@ -311,7 +326,7 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
       const nr = new Float32Array(clouds.length * perCloud);
       const nc = new Float32Array(clouds.length * perCloud * 3);
       let n = 0;
-      clouds.forEach(([cx, cy, cz, spreadR, col]) => {
+      clouds.forEach(([cx, cy, cz, spreadR, col, k]) => {
         const cc = new THREE.Color(col);
         for (let j = 0; j < perCloud; j++, n++) {
           const g = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
@@ -320,9 +335,9 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
           np[n * 3 + 2] = cz + g() * spreadR;
           nsz[n] = 160 + Math.random() * 260;
           nr[n] = Math.random();
-          nc[n * 3] = cc.r * 0.018;
-          nc[n * 3 + 1] = cc.g * 0.018;
-          nc[n * 3 + 2] = cc.b * 0.018;
+          nc[n * 3] = cc.r * 0.018 * k;
+          nc[n * 3 + 1] = cc.g * 0.018 * k;
+          nc[n * 3 + 2] = cc.b * 0.018 * k;
         }
       });
       const nebulaGeo = new THREE.BufferGeometry();
@@ -459,7 +474,9 @@ export function SpaceScene({ lookY = 0.95, distance = 10.5 }: { lookY?: number; 
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener(REVEAL_EVENT, onReveal);
         [ringGeo, markGeo, starGeo, nebulaGeo, glow.geometry].forEach((g) => g.dispose());
-        [rings.material, mark.material, stars.material, nebula.material, glow.material].forEach((m) => (m as InstanceType<typeof THREE.Material>).dispose());
+        [rings.material, mark.material, stars.material, nebula.material, glow.material].forEach((m) =>
+          (m as InstanceType<typeof THREE.Material>).dispose(),
+        );
         renderer.dispose();
         renderer.domElement.remove();
       };
