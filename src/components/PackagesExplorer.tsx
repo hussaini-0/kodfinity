@@ -88,9 +88,12 @@ export function PackagesExplorer({ initial }: { initial?: string }) {
             </div>
 
             <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
-              {list.map((p, i) => (
-                <li key={p.name} className="flex flex-col bg-bg p-7 sm:p-8">
-                  <h3 className="text-xl font-medium tracking-[-0.02em]">{p.name}</h3>
+              {list.map((p) => (
+                <li key={p.name} className={`flex flex-col p-7 sm:p-8 ${p.popular ? "bg-surface" : "bg-bg"}`}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-xl font-medium tracking-[-0.02em]">{p.name}</h3>
+                    {p.popular && <span className="text-sm text-text/70">Most popular</span>}
+                  </div>
                   <p className="mt-2 min-h-12 text-sm leading-6 text-muted">{p.bestFor}</p>
                   <p className="mt-6 text-3xl font-medium tracking-[-0.03em]">
                     {p.price ? (
@@ -115,7 +118,7 @@ export function PackagesExplorer({ initial }: { initial?: string }) {
                   </ul>
                   <ButtonLink
                     href={`/contact?service=${service.slug}&package=${encodeURIComponent(p.name)}`}
-                    variant={i === 1 ? "primary" : "ghost"}
+                    variant={p.popular ? "primary" : "ghost"}
                     className="mt-8 self-start"
                   >
                     Get a quote
