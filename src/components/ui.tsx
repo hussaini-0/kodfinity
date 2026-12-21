@@ -33,7 +33,7 @@ export function SectionHead({
   return (
     <Reveal className={className}>
       <div className="flex items-center gap-4">
-        {index && <span className="font-mono text-[11px] text-accent">{index}</span>}
+        {index && <span className="font-mono text-[11px] text-accent-ink">{index}</span>}
         <Label>{label}</Label>
       </div>
       <h2 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl">

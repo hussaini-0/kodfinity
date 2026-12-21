@@ -21,6 +21,14 @@ export default function TermsPage() {
         <p>You may browse and share this website for lawful purposes. Do not attempt to disrupt, damage or gain unauthorised access to it.</p>
       </div>
       <div>
+        <h2>Services, payments and refunds</h2>
+        <p>
+          This website does not sell anything or take payments. Every project is quoted individually. Fees, payment
+          schedules, cancellation and any refunds are set out in the written proposal or agreement for that project
+          before work begins, with no hidden charges.
+        </p>
+      </div>
+      <div>
         <h2>Intellectual property</h2>
         <p>
           The Kodfinity name, logo, emblem, wordmark and website content belong to {site.legalName}. They may not be
@@ -43,10 +51,17 @@ export default function TermsPage() {
         <p>To the extent permitted by law, we are not liable for any loss arising from use of this website.</p>
       </div>
       <div>
+        <h2>Accessibility</h2>
+        <p>
+          We aim to make this site usable for everyone, including keyboard and screen reader users. If something is hard
+          to use, please tell us and we will fix it.
+        </p>
+      </div>
+      <div>
         <h2>Contact</h2>
         <p>
           Questions about these terms can be sent to{" "}
-          <a href={`mailto:${site.email}`} className="text-accent underline underline-offset-4">
+          <a href={`mailto:${site.email}`} className="text-accent-ink underline underline-offset-4">
             {site.email}
           </a>
           .

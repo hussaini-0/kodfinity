@@ -3,7 +3,7 @@ import { nav, services, site } from "@/lib/site";
 import { Logo } from "./Logo";
 
 const heading = "font-mono text-[11px] uppercase tracking-[0.22em] text-muted";
-const link = "block text-sm text-text/75 transition-colors hover:text-accent";
+const link = "block text-sm text-text/75 transition-colors hover:text-accent-ink";
 
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
@@ -53,7 +53,7 @@ export function Footer() {
           {socials.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-2 pt-3">
               {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-accent">
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-accent-ink">
                   {s.label} ↗
                 </a>
               ))}
@@ -65,12 +65,15 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-muted sm:px-8">
           <span>© {site.legalName}. All rights reserved.</span>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy" className="hover:text-text">
               Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-text">
               Terms &amp; Conditions
+            </Link>
+            <Link href="/cookies" className="hover:text-text">
+              Cookie Policy
             </Link>
           </div>
         </div>

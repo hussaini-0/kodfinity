@@ -22,7 +22,7 @@ export function ContactBlock({ defaultService, as = "h2" }: { defaultService?: s
           <div className="flex flex-wrap items-baseline justify-between gap-2 py-4">
             <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Email</dt>
             <dd>
-              <a href={`mailto:${site.email}`} className="hover:text-accent">
+              <a href={`mailto:${site.email}`} className="hover:text-accent-ink">
                 {site.email}
               </a>
             </dd>
@@ -31,7 +31,7 @@ export function ContactBlock({ defaultService, as = "h2" }: { defaultService?: s
             <div className="flex flex-wrap items-baseline justify-between gap-2 py-4">
               <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Phone</dt>
               <dd>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-accent">
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-accent-ink">
                   {site.phone}
                 </a>
               </dd>

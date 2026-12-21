@@ -93,7 +93,7 @@ export function Lifecycle({ detailed = false }: { detailed?: boolean }) {
                   {s.title}
                 </h3>
                 <p className="mt-3 leading-7 text-text/70">{s.text}</p>
-                <p className="mt-3 flex gap-2 text-sm leading-6 text-accent">
+                <p className="mt-3 flex gap-2 text-sm leading-6 text-accent-ink">
                   <span aria-hidden="true">↳</span>
                   <span className="text-text/80">{s.benefit}</span>
                 </p>

@@ -106,7 +106,7 @@ export default function Home() {
           {reasons.map((r, i) => (
             <li key={r.title} className="bg-bg">
               <Reveal delay={(i % 3) * 0.08} className="group h-full p-7 sm:p-9">
-                <span className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-[11px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-10 text-2xl font-medium tracking-[-0.025em]">{r.title}</h3>
                 <p className="mt-3 leading-7 text-muted">{r.text}</p>
               </Reveal>
@@ -126,15 +126,15 @@ export default function Home() {
           </div>
           <div className="grid gap-10 lg:col-span-6 lg:col-start-7">
             <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Mission</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">Mission</p>
               <p className="mt-3 text-xl leading-8 tracking-[-0.01em] text-text/85">{about.mission}</p>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Vision</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">Vision</p>
               <p className="mt-3 text-xl leading-8 tracking-[-0.01em] text-text/85">{about.vision}</p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Engineering philosophy</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">Engineering philosophy</p>
               <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 {about.philosophy.map((p) => (
                   <li key={p.title}>

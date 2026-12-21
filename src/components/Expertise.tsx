@@ -35,7 +35,7 @@ export function Expertise() {
               tabIndex={on ? 0 : -1}
               className="group flex items-center gap-5 border-b border-line py-5 text-left"
             >
-              <span className={`font-mono text-[11px] transition-colors ${on ? "text-accent" : "text-muted"}`}>
+              <span className={`font-mono text-[11px] transition-colors ${on ? "text-accent-ink" : "text-muted"}`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className={`flex-1 text-lg tracking-[-0.015em] transition-colors sm:text-xl ${on ? "text-text" : "text-text/50 group-hover:text-text/80"}`}>

@@ -49,7 +49,7 @@ export default function AboutPage() {
             {about.philosophy.map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.05} className="grid gap-3 py-8 sm:grid-cols-[60px_1fr_1.3fr] sm:gap-8">
-                  <span className="font-mono text-[11px] text-accent sm:pt-2">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-[11px] text-accent-ink sm:pt-2">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="text-2xl font-medium tracking-[-0.025em]">{p.title}</h2>
                   <p className="leading-7 text-muted">{p.text}</p>
                 </Reveal>

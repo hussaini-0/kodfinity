@@ -12,7 +12,7 @@ type Field = "name" | "company" | "email" | "service" | "budget" | "timeline" | 
 type Errors = Partial<Record<Field, string>>;
 
 const input =
-  "w-full rounded-xl border bg-bg px-4 py-3.5 text-[15px] text-text outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-red-400/70";
+  "w-full rounded-xl border bg-bg px-4 py-3.5 text-[15px] text-text outline-none transition placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-red-400/70";
 
 function validate(data: FormData): Errors {
   const v = (k: Field) => String(data.get(k) ?? "").trim();
@@ -118,7 +118,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
   if (status === "sent") {
     return (
       <div role="status" className="rounded-3xl border border-line bg-surface p-8 sm:p-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">Enquiry received</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-ink">Enquiry received</p>
         <h3 className="mt-4 text-3xl font-medium tracking-[-0.03em]">Thank you. We&apos;ll be in touch shortly.</h3>
         <p className="mt-3 text-muted">We usually reply within one to two business days, to the email you provided.</p>
       </div>
@@ -182,11 +182,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       </Control>
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
         <p className="max-w-sm text-xs leading-5 text-muted">
-          By sending this form you agree to our handling of your details as described in our{" "}
+          We use these details only to reply to your enquiry. No mailing lists, no sharing. See our{" "}
           <a href="/privacy" className="underline underline-offset-2 hover:text-text">
             Privacy Policy
-          </a>
-          .
+          </a>{" "}
+          to request a copy or deletion.
         </p>
         <button
           type="submit"

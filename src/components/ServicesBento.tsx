@@ -31,7 +31,7 @@ export function ServicesBento() {
                 <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
                 <h3 className="mt-3 text-2xl font-medium tracking-[-0.025em] sm:text-[1.7rem]">{s.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted">{s.short}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm text-text/80 transition-colors group-hover:text-accent">
+                <span className="mt-6 inline-flex items-center gap-2 text-sm text-text/80 transition-colors group-hover:text-accent-ink">
                   Explore service
                   <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                     →

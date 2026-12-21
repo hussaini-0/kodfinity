@@ -51,7 +51,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
                 Services
               </Link>
               <span className="mx-2">/</span>
-              <span className="text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-accent-ink">{String(index + 1).padStart(2, "0")}</span>
             </nav>
             <h1 className="rise mt-7 text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-balance [animation-delay:60ms] sm:text-7xl">
               {service.title}
@@ -78,7 +78,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
         <div className="mt-10 grid gap-px border-y border-line bg-line md:grid-cols-3">
           {service.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.08} className="bg-bg p-7 sm:p-9">
-              <span className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-[11px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="mt-8 text-2xl font-medium tracking-[-0.025em]">{o.title}</h2>
               <p className="mt-3 leading-7 text-muted">{o.text}</p>
             </Reveal>
@@ -112,7 +112,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
             <p className="mt-10 max-w-md text-sm leading-6 text-muted">
               Every engagement follows our seven-stage process, from {approach[0].title.toLowerCase()} to{" "}
               {approach[approach.length - 1].title.toLowerCase()}.{" "}
-              <Link href="/approach" className="text-text underline underline-offset-4 hover:text-accent">
+              <Link href="/approach" className="text-text underline underline-offset-4 hover:text-accent-ink">
                 See how we work
               </Link>
             </p>
@@ -125,7 +125,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
         <Link href={`/services/${next.slug}`} className="group flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Next service</p>
-            <p className="mt-4 text-4xl font-medium tracking-[-0.035em] transition-colors group-hover:text-accent sm:text-6xl">
+            <p className="mt-4 text-4xl font-medium tracking-[-0.035em] transition-colors group-hover:text-accent-ink sm:text-6xl">
               {next.title}
             </p>
           </div>

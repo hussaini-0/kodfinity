@@ -9,6 +9,8 @@
   --muted: #8d8d99;
   --accent: #7545ff;
   --accent-soft: rgba(117, 69, 255, 0.14);
+  /* Lighter violet for small text: 6.8:1 on the dark background (brand violet is 3.7:1, large text only) */
+  --accent-ink: #a389ff;
 }
 
 @theme inline {
@@ -20,6 +22,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-grotesk);
   --font-mono: var(--font-mono-face);
   --font-serif: var(--font-instrument-serif);
