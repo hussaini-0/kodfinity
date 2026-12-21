@@ -38,7 +38,6 @@ export function SectionHead({ title, lead, className = "" }: { title: ReactNode;
 export function PageIntro({ title, text, children }: { title: ReactNode; text: string; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden border-b border-line">
-      <div className="grid-lines absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
         <h1 className="rise max-w-5xl text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-balance sm:text-7xl">
           {title}
@@ -121,7 +120,6 @@ export function bookingHref() {
 export function CtaBand() {
   return (
     <section className="relative overflow-hidden border-t border-line">
-      <div className="grid-lines absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <h2 className="text-5xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-7xl">

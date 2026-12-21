@@ -43,7 +43,6 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
     <>
       {/* Intro */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="grid-lines absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <nav aria-label="Breadcrumb" className="rise text-sm text-muted">
