@@ -2,7 +2,7 @@
 
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { MARK_PATH, MARK_TRANSFORM, WORD_PATH, WORD_TRANSFORM } from "./Logo";
+import { MARK_PATH, MARK_SEAL, MARK_TRANSFORM, WORD_PATH, WORD_TRANSFORM } from "./Logo";
 
 /** Fired on window when the curtain starts lifting, so the hero can begin its intro. */
 export const REVEAL_EVENT = "kf:reveal";
@@ -109,7 +109,7 @@ export function Preloader() {
       <div ref={logo} className="w-[min(70vw,440px)]" style={{ transform: `translateX(${CENTRE_MARK})` }}>
         <svg viewBox="0 0 1455.29 326.74" className="block h-auto w-full overflow-visible">
           <g ref={mark} style={{ opacity: 0, transformOrigin: "17% 50%", transformBox: "view-box" }}>
-            <path fill="var(--accent)" fillRule="evenodd" transform={MARK_TRANSFORM} d={MARK_PATH} />
+            <path fill="var(--accent)" {...MARK_SEAL} fillRule="evenodd" transform={MARK_TRANSFORM} d={MARK_PATH} />
           </g>
           <g ref={word} style={{ opacity: 0 }}>
             <path fill="var(--text)" fillRule="evenodd" transform={WORD_TRANSFORM} d={WORD_PATH} />
