@@ -15,8 +15,8 @@ export const REVEAL_EVENT = "kf:reveal";
  */
 export const preloadScript = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&(location.pathname!=="/"||location.hash)){location.replace("/")}if("scrollRestoration" in history){history.scrollRestoration="manual"}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("preload")}}catch(e){}`;
 
-// Shift that centres the mark on screen before the wordmark arrives (mark centre is ~249 of 1455 units).
-const CENTRE_MARK = "32.9%";
+// Logo height on screen: the full lockup is min(70vw, 440px) wide, at the logo's 1455:327 ratio.
+const LOGO_H = "calc(min(70vw, 440px) * 0.2245)";
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const CURTAIN: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
@@ -32,6 +32,7 @@ export function Preloader() {
   const logo = useRef<HTMLDivElement>(null);
   const mark = useRef<SVGGElement>(null);
   const word = useRef<SVGGElement>(null);
+  const wordBox = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
 
@@ -64,7 +65,8 @@ export function Preloader() {
       const m = mark.current;
       const w = word.current;
       const b = bar.current;
-      if (!r || !l || !m || !w || !b) return reveal();
+      const wb = wordBox.current;
+      if (!r || !l || !m || !w || !b || !wb) return reveal();
       const fonts = document.fonts?.ready ?? Promise.resolve();
 
       // 1. The ribbon grows in, centred.
@@ -75,8 +77,9 @@ export function Preloader() {
         { duration: 0.75, ease: EASE_OUT },
       );
 
-      // 2. It slides left while the wordmark wipes in.
-      animate(l, { x: [CENTRE_MARK, "0%"] }, { duration: 0.8, ease: EASE_OUT });
+      // 2. The wordmark's space opens beside the mark (a CSS grid transition, so the pair stays
+      //    centred the whole time and the mark is pushed left) while the letters wipe in.
+      wb.dataset.open = "";
       await animate(
         w,
         { opacity: [0, 1], y: [40, 0], clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] },
@@ -104,17 +107,28 @@ export function Preloader() {
     <div
       ref={root}
       aria-hidden="true"
-      className="preloader fixed inset-0 z-[100] items-center justify-center bg-bg will-change-transform"
+      className="preloader fixed inset-x-0 top-0 z-[100] h-dvh items-center justify-center bg-bg will-change-transform"
     >
-      <div ref={logo} className="w-[min(70vw,440px)]" style={{ transform: `translateX(${CENTRE_MARK})` }}>
-        <svg viewBox="0 0 1455.29 326.74" className="block h-auto w-full overflow-visible">
-          <g ref={mark} style={{ opacity: 0, transformOrigin: "17% 50%", transformBox: "view-box" }}>
+      <div ref={logo} className="flex items-center">
+        {/* Mark on its own, cropped to the ribbon */}
+        <svg viewBox="0 0 455 326.74" className="block w-auto shrink-0 overflow-visible" style={{ height: LOGO_H }}>
+          <g ref={mark} style={{ opacity: 0, transformOrigin: "50% 50%", transformBox: "view-box" }}>
             <path fill="var(--accent)" {...MARK_SEAL} fillRule="evenodd" transform={MARK_TRANSFORM} d={MARK_PATH} />
           </g>
-          <g ref={word} style={{ opacity: 0 }}>
-            <path fill="var(--text)" fillRule="evenodd" transform={WORD_TRANSFORM} d={WORD_PATH} />
-          </g>
         </svg>
+        {/* Wordmark (with the gap before it) in a column that grows from 0 to its full width */}
+        <div
+          ref={wordBox}
+          className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[open]:grid-cols-[1fr]"
+        >
+          <div className="min-w-0 overflow-hidden">
+            <svg viewBox="455 0 1000.29 326.74" className="block w-auto max-w-none" style={{ height: LOGO_H }}>
+              <g ref={word} style={{ opacity: 0 }}>
+                <path fill="var(--text)" fillRule="evenodd" transform={WORD_TRANSFORM} d={WORD_PATH} />
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
       <div className="absolute inset-x-0 bottom-0 h-px bg-line">
         <div ref={bar} className="h-full origin-left scale-x-0 bg-accent" />

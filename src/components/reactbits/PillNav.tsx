@@ -934,13 +934,17 @@ const PillNav = ({
         </div>
       )}
 
-      <div ref={measureRef} className={MEASURE} aria-hidden="true">
-        <div ref={measureListRef} className={LIST}>
-          {items.map((item, index) => (
-            <span key={`${item.label}-${index}`} className={INK_ITEM}>
-              {face(item)}
-            </span>
-          ))}
+      {/* Kodfinity edit: the hidden measuring row sits in a clipped box so it can never widen the page
+          (on narrow phones it made the browser zoom out and pushed fixed overlays off-centre). */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div ref={measureRef} className={`${MEASURE} w-max`}>
+          <div ref={measureListRef} className={LIST}>
+            {items.map((item, index) => (
+              <span key={`${item.label}-${index}`} className={INK_ITEM}>
+                {face(item)}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
