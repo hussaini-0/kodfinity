@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HomeLink } from "./HomeLink";
 
 // Paths from the official Kodfinity brand kit (assets/logos/Kodfinity_Brand_Kit.zip).
 export const MARK_PATH =
@@ -26,13 +26,13 @@ export function LogoMark({ className = "h-6 w-auto" }: { className?: string }) {
 
 export function Logo() {
   return (
-    <Link href="/" className="group flex items-center" aria-label="Kodfinity home">
+    <HomeLink className="group flex items-center">
       <svg viewBox="0 0 1455.29 326.74" className="h-7 w-auto" aria-hidden="true">
         <g className="transition-transform duration-500 group-hover:-translate-y-[20px]">
           <path fill="var(--accent)" {...MARK_SEAL} fillRule="evenodd" transform={MARK_TRANSFORM} d={MARK_PATH} />
         </g>
         <path fill="var(--text)" fillRule="evenodd" transform={WORD_TRANSFORM} d={WORD_PATH} />
       </svg>
-    </Link>
+    </HomeLink>
   );
 }
