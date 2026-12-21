@@ -4,17 +4,16 @@ import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { MARK_PATH, MARK_TRANSFORM, WORD_PATH, WORD_TRANSFORM } from "./Logo";
 
-/** Session flag: the preloader plays once per visit. */
-export const PRELOAD_KEY = "kf-preloaded";
 /** Fired on window when the curtain starts lifting, so the hero can begin its intro. */
 export const REVEAL_EVENT = "kf:reveal";
 
 /**
- * Runs before first paint (inline in <head>). Adds `preload` to <html> only when the
- * preloader should play, so without JavaScript, on repeat visits or with reduced motion
- * the page shows straight away.
+ * Runs before first paint (inline in <head>):
+ * - A reload on any page (or with a #section in the URL) goes back to the top of the home page.
+ * - The splash plays on every page load, except for visitors who prefer reduced motion.
+ * Without JavaScript nothing here runs and the page simply shows.
  */
-export const preloadScript = `try{if(!sessionStorage.getItem("${PRELOAD_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("preload")}}catch(e){}`;
+export const preloadScript = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&(location.pathname!=="/"||location.hash)){location.replace("/")}if("scrollRestoration" in history){history.scrollRestoration="manual"}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("preload")}}catch(e){}`;
 
 // Shift that centres the mark on screen before the wordmark arrives (mark centre is ~249 of 1455 units).
 const CENTRE_MARK = "32.9%";
@@ -47,15 +46,13 @@ export function Preloader() {
       };
     }
     timelineStarted = true;
+    window.scrollTo(0, 0);
 
     let revealed = false;
     const reveal = () => {
       if (revealed) return;
       revealed = true;
       html.classList.remove("preload");
-      try {
-        sessionStorage.setItem(PRELOAD_KEY, "1");
-      } catch {}
       window.dispatchEvent(new Event(REVEAL_EVENT));
     };
     // Safety net: never keep the page hidden for long, whatever happens below.
