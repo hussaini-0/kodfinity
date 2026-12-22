@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/terms",
   title: "Terms & Conditions",
   description: `Terms and conditions for using the ${site.name} website, including how projects, payments and refunds work.`,
-  alternates: { canonical: "/terms" },
-};
+});
 
 // Template text: review with a legal adviser before relying on it.
 export default function TermsPage() {
   return (
     <LegalPage title="Terms & Conditions">
       <p>
-        These terms apply to your use of the {site.legalName} website. By using the site you agree to them. Project
-        work is governed by a separate written agreement signed by both parties.
+        These terms apply to your use of the {site.legalName} website. By using the site you agree to them. Project work
+        is governed by a separate written agreement signed by both parties.
       </p>
       <div>
         <h2>Use of the website</h2>
-        <p>You may browse and share this website for lawful purposes. Do not attempt to disrupt, damage or gain unauthorised access to it.</p>
+        <p>
+          You may browse and share this website for lawful purposes. Do not attempt to disrupt, damage or gain
+          unauthorised access to it.
+        </p>
       </div>
       <div>
         <h2>Services, payments and refunds</h2>

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { CtaBand, PageIntro } from "@/components/ui";
 import { PackagesExplorer } from "@/components/PackagesExplorer";
 
-export const metadata: Metadata = {
-  title: "Packages",
+export const metadata: Metadata = pageMetadata({
+  path: "/packages",
+  title: "Packages and Pricing",
   description:
     "Kodfinity packages for mobile, web, desktop and SaaS development, and go-to-market services. Clear scope, typical timelines and quotes in writing.",
-  alternates: { canonical: "/packages" },
-};
+});
 
 async function WithService({ searchParams }: { searchParams: PageProps<"/packages">["searchParams"] }) {
   const { service } = await searchParams;
@@ -33,8 +34,8 @@ export default function PackagesPage({ searchParams }: PageProps<"/packages">) {
           <WithService searchParams={searchParams} />
         </Suspense>
         <p className="mt-10 max-w-2xl text-sm leading-6 text-muted">
-          Need something in between, or a mix of services? Packages are starting points, not limits. Tell us what you need
-          and we&apos;ll shape a plan around it.
+          Need something in between, or a mix of services? Packages are starting points, not limits. Tell us what you
+          need and we&apos;ll shape a plan around it.
         </p>
       </section>
       <CtaBand />

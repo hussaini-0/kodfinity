@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { approach, capabilities, services } from "@/lib/site";
+import { approach, capabilities, services, site } from "@/lib/site";
+import { breadcrumbs, jsonLd, pageMetadata } from "@/lib/seo";
 import { ButtonLink, CtaBand, headingClass } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { ServiceGlyph } from "@/components/ServiceGlyph";
@@ -22,12 +23,11 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
+    path: `/services/${service.slug}`,
     title: service.title,
     description: clip(`${service.short} ${service.intro}`, 158),
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: `${service.title} | Kodfinity`, description: service.short },
-  };
+  });
 }
 
 export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -46,8 +46,27 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
   const service = services[index];
   const next = services[(index + 1) % services.length];
 
+  const path = `/services/${service.slug}`;
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      serviceType: service.title,
+      description: service.short,
+      url: `${site.url}${path}`,
+      provider: { "@type": "Organization", name: site.name, url: site.url },
+      areaServed: "Worldwide",
+    },
+    breadcrumbs([
+      ["Services", "/services"],
+      [service.title, path],
+    ]),
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       {/* Intro */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-12">

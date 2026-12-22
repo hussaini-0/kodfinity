@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { ContactBlock } from "@/components/ContactBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
   title: "Contact",
   description: "Start a project with Kodfinity. Tell us about your idea, or book a free consultation.",
-  alternates: { canonical: "/contact" },
-};
+});
 
 async function WithService({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
   const { service, package: pkg } = await searchParams;

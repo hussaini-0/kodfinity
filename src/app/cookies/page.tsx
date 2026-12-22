@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/cookies",
   title: "Cookie Policy",
   description: `${site.name} does not use cookies or tracking technology on this website.`,
-  alternates: { canonical: "/cookies" },
-};
+});
 
 const link = "text-text underline underline-offset-4 hover:text-muted";
 
@@ -23,8 +24,9 @@ export default function CookiesPage() {
       <div>
         <h2>The short version</h2>
         <p>
-          This website does not set any cookies, and it does not use analytics, advertising or social media tracking. Our
-          fonts are served from our own domain, so loading a page does not contact third-party font or tracking services.
+          This website does not set any cookies, and it does not use analytics, advertising or social media tracking.
+          Our fonts are served from our own domain, so loading a page does not contact third-party font or tracking
+          services.
         </p>
       </div>
       <div>

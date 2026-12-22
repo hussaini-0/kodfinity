@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { about, reasons } from "@/lib/site";
 import { CtaBand, PageIntro, headingClass } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { LogoMark } from "@/components/Logo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
   title: "About Us",
   description: about.intro,
-  alternates: { canonical: "/about" },
-};
+});
 
 export default function AboutPage() {
   return (

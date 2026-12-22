@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { Preloader, preloadScript } from "@/components/Preloader";
 import { GlyphDefs } from "@/components/ServiceGlyph";
 import { services, site } from "@/lib/site";
+import { jsonLd } from "@/lib/seo";
 import "./globals.css";
 
 // Variable font with an optical-size axis: headlines get the tighter display cut automatically.
@@ -82,6 +83,14 @@ const organization = {
   sameAs: site.socials.map((s) => s.href).filter(Boolean),
 };
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -99,7 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([organization, website])} />
         <Preloader />
         <GlyphDefs />
         <SmoothScroll />

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
   description: `How ${site.name} collects, uses and protects personal information, and how to request access or deletion.`,
-  alternates: { canonical: "/privacy" },
-};
+});
 
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 const link = "text-text underline underline-offset-4 hover:text-muted";
@@ -18,8 +19,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy">
       <p>
-        This policy explains what personal information {site.legalName} (&quot;we&quot;, &quot;us&quot;) collects through{" "}
-        {site.url.replace("https://", "")}, why, and the choices you have. We collect as little as we need.
+        This policy explains what personal information {site.legalName} (&quot;we&quot;, &quot;us&quot;) collects
+        through {site.url.replace("https://", "")}, why, and the choices you have. We collect as little as we need.
       </p>
 
       <div>
@@ -38,17 +39,17 @@ export default function PrivacyPage() {
         <h2>What we collect</h2>
         <ul>
           <li>
-            <strong className="font-medium text-text">Enquiry form:</strong> your full name, company name (optional), email
-            address, the service you need, estimated budget, preferred timeline and project description.
+            <strong className="font-medium text-text">Enquiry form:</strong> your full name, company name (optional),
+            email address, the service you need, estimated budget, preferred timeline and project description.
           </li>
           <li>
             <strong className="font-medium text-text">Emails you send us:</strong> your email address and whatever you
             choose to include.
           </li>
           <li>
-            <strong className="font-medium text-text">Technical logs:</strong> our hosting provider automatically records
-            basic request data (such as IP address, browser type and pages requested) to deliver the site and protect it
-            from abuse.
+            <strong className="font-medium text-text">Technical logs:</strong> our hosting provider automatically
+            records basic request data (such as IP address, browser type and pages requested) to deliver the site and
+            protect it from abuse.
           </li>
         </ul>
         <p className="mt-3">
@@ -100,8 +101,8 @@ export default function PrivacyPage() {
         <h2>How long we keep it</h2>
         <p>
           Enquiries that do not lead to a project are deleted when they are no longer needed, and no later than 24
-          months after our last contact. Information about client projects is kept for as long as the relationship
-          lasts and as required for legal, tax and accounting records.
+          months after our last contact. Information about client projects is kept for as long as the relationship lasts
+          and as required for legal, tax and accounting records.
         </p>
       </div>
 
@@ -120,9 +121,9 @@ export default function PrivacyPage() {
           <a href={mail("Data request")} className={link}>
             {site.email}
           </a>{" "}
-          with the subject &quot;Data request&quot;, say what you would like us to do, and send it from the email address
-          you used with us so we can confirm it is you. We will respond within 30 days and confirm once the request is
-          complete. There is no charge.
+          with the subject &quot;Data request&quot;, say what you would like us to do, and send it from the email
+          address you used with us so we can confirm it is you. We will respond within 30 days and confirm once the
+          request is complete. There is no charge.
         </p>
       </div>
 
@@ -147,8 +148,8 @@ export default function PrivacyPage() {
       <div>
         <h2>Security</h2>
         <p>
-          The site is served only over encrypted HTTPS connections, and access to enquiries is limited to the people
-          who need it to respond.
+          The site is served only over encrypted HTTPS connections, and access to enquiries is limited to the people who
+          need it to respond.
         </p>
       </div>
 

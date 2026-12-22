@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CtaBand, PageIntro } from "@/components/ui";
 import { ServicesBento } from "@/components/ServicesBento";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
+  title: "Software Development Services",
   description:
     "Mobile, web, desktop and SaaS development, plus go-to-market services. Kodfinity takes digital products from concept to code, and from code to market.",
-  alternates: { canonical: "/services" },
-};
+});
 
 export default function ServicesPage() {
   return (

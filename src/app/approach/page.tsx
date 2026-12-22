@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CtaBand, PageIntro, headingClass } from "@/components/ui";
 import { Lifecycle } from "@/components/Lifecycle";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/approach",
   title: "Our Approach",
   description:
     "How Kodfinity takes products from idea to market: discovery, strategy, design, development, testing, launch and growth, with a clear output at every stage.",
-  alternates: { canonical: "/approach" },
-};
+});
 
 const principles = [
   {
